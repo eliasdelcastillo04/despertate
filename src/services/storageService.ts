@@ -232,8 +232,8 @@ const INITIAL_LOGS: WakeLog[] = [
 
 export const getStoredAlarms = (): Alarm[] => {
   try {
-    const data = localStorage.getItem(STORAGE_ALARMS_KEY);
-    if (!data) {
+    const data = localStorage.getItem(STORAGE_ALARMS_KEY) ?? localStorage.getItem('alarma_alarms');
+    if (data === null) {
       localStorage.setItem(STORAGE_ALARMS_KEY, JSON.stringify(INITIAL_ALARMS));
       return INITIAL_ALARMS;
     }
@@ -245,6 +245,7 @@ export const getStoredAlarms = (): Alarm[] => {
 
 export const saveAlarms = (alarms: Alarm[]): void => {
   localStorage.setItem(STORAGE_ALARMS_KEY, JSON.stringify(alarms));
+  localStorage.setItem('alarma_alarms', JSON.stringify(alarms));
 };
 
 export const getStoredLogs = (): WakeLog[] => {

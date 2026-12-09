@@ -406,10 +406,10 @@ export const App: React.FC = () => {
                           setEditingAlarm(activeSelectedAlarm);
                           setIsAlarmModalOpen(true);
                         }}
-                        aria-label="Editar configuración de alarma seleccionada"
+                        aria-label="Editar Alarma Seleccionada"
                         className="flex-1 min-h-[44px] py-2 px-3 rounded-xl bg-[#007AFF] text-white text-xs font-semibold hover:bg-blue-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007AFF] flex items-center justify-center"
                       >
-                        Editar Alarma
+                        Editar Alarma Seleccionada
                       </button>
                       <button
                         type="button"

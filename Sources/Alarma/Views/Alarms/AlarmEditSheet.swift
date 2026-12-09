@@ -5,6 +5,7 @@ public struct AlarmEditSheet: View {
 
     public var alarmToEdit: Alarm?
     public var onSave: (Alarm) -> Void
+    public var onDelete: (() -> Void)?
 
     @State private var selectedDate: Date = Date()
     @State private var label: String = "Alarma"
@@ -18,10 +19,16 @@ public struct AlarmEditSheet: View {
     @State private var problemCount: Int = 3
     @State private var category: AlarmCategory = .wakeUp
     @State private var isPlayingPreview: Bool = false
+    @State private var isRepeatExpanded: Bool = false
 
-    public init(alarmToEdit: Alarm? = nil, onSave: @escaping (Alarm) -> Void) {
+    public init(
+        alarmToEdit: Alarm? = nil,
+        onSave: @escaping (Alarm) -> Void,
+        onDelete: (() -> Void)? = nil
+    ) {
         self.alarmToEdit = alarmToEdit
         self.onSave = onSave
+        self.onDelete = onDelete
     }
 
     public var body: some View {
@@ -40,44 +47,48 @@ public struct AlarmEditSheet: View {
                 }
                 .listRowBackground(Color.clear)
 
-                // Section 2: Label & Category
-                Section("Detalles") {
-                    TextField("Etiqueta", text: $label)
-
-                    Picker("Categoría", selection: $category) {
-                        ForEach(AlarmCategory.allCases) { cat in
-                            Label(cat.rawValue, systemImage: cat.iconName).tag(cat)
-                        }
-                    }
-                }
-
-                // Section 3: Repeat Days Selector
+                // Section 2: Repetition (Apple Clock style)
                 Section("Repetición") {
-                    HStack {
+                    DisclosureGroup(isExpanded: $isRepeatExpanded) {
                         ForEach(Weekday.allCases) { day in
-                            let isSelected = repeatDays.contains(day)
                             Button {
-                                if isSelected {
+                                if repeatDays.contains(day) {
                                     repeatDays.remove(day)
                                 } else {
                                     repeatDays.insert(day)
                                 }
                                 HapticManager.triggerImpact(.light)
                             } label: {
-                                Text(day.shortName)
-                                    .font(.system(size: 13, weight: .bold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 8)
-                                    .background(isSelected ? Color.orange : Color.secondary.opacity(0.12))
-                                    .foregroundStyle(isSelected ? Color.white : Color.primary)
-                                    .clipShape(Circle())
+                                HStack {
+                                    Text("Cada \(day.mediumName.lowercased())")
+                                        .foregroundStyle(.primary)
+                                    Spacer()
+                                    if repeatDays.contains(day) {
+                                        Image(systemName: "checkmark")
+                                            .font(.system(size: 14, weight: .semibold))
+                                            .foregroundStyle(Color.orange)
+                                    }
+                                }
+                                .frame(minHeight: 36)
+                                .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
                         }
+                    } label: {
+                        HStack {
+                            Text("Repetir")
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Text(repeatSummaryText)
+                                .foregroundStyle(.secondary)
+                        }
                     }
-                    .padding(.vertical, 4)
 
+                    // Quick convenience presets
                     HStack(spacing: 8) {
+                        presetChip("Nunca") {
+                            repeatDays = []
+                        }
                         presetChip("L-V") {
                             repeatDays = [.monday, .tuesday, .wednesday, .thursday, .friday]
                         }
@@ -87,14 +98,30 @@ public struct AlarmEditSheet: View {
                         presetChip("Todos") {
                             repeatDays = Set(Weekday.allCases)
                         }
-                        presetChip("Una vez") {
-                            repeatDays = []
+                    }
+                    .padding(.vertical, 2)
+                }
+
+                // Section 3: Label & Category
+                Section {
+                    HStack {
+                        Text("Etiqueta")
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        TextField("Alarma", text: $label)
+                            .multilineTextAlignment(.trailing)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Picker("Categoría", selection: $category) {
+                        ForEach(AlarmCategory.allCases) { cat in
+                            Label(cat.rawValue, systemImage: cat.iconName).tag(cat)
                         }
                     }
                 }
 
                 // Section 4: Sound & Volume
-                Section("Sonido y Vibración") {
+                Section("Sonido") {
                     Picker("Tono de Alarma", selection: $sound) {
                         ForEach(AlarmSound.allCases) { snd in
                             Text(snd.rawValue).tag(snd)
@@ -111,27 +138,41 @@ public struct AlarmEditSheet: View {
                                 isPlayingPreview = true
                             }
                         } label: {
-                            Label(isPlayingPreview ? "Detener" : "Probar sonido", systemImage: isPlayingPreview ? "stop.fill" : "play.fill")
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Color.blue)
+                            Label(isPlayingPreview ? "Detener muestra" : "Escuchar tono", systemImage: isPlayingPreview ? "stop.fill" : "play.fill")
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundStyle(Color.orange)
                         }
 
                         Spacer()
                     }
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Volumen: \(Int(volume * 100))%")
-                            .font(.system(size: 12))
-                            .foregroundStyle(.secondary)
+                        HStack {
+                            Text("Volumen")
+                                .font(.system(size: 13))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Text("\(Int(volume * 100))%")
+                                .font(.system(size: 13))
+                                .foregroundStyle(.secondary)
+                        }
 
-                        Slider(value: $volume, in: 0.2...1.0)
-                            .tint(.blue)
+                        Slider(value: $volume, in: 0.1...1.0)
+                            .tint(.orange)
                     }
                 }
 
-                // Section 5: Wake Missions
+                // Section 5: Snooze (Apple 9-minute standard)
                 Section {
-                    Picker("Misión para despertar", selection: $missionType) {
+                    Toggle("Posponer", isOn: $snoozeEnabled)
+                        .tint(.green)
+                } footer: {
+                    Text("Al sonar la alarma, la opción Posponer concederá 9 minutos adicionales de descanso.")
+                }
+
+                // Section 6: Wake Missions
+                Section {
+                    Picker("Misión para apagar", selection: $missionType) {
                         ForEach(MissionType.allCases) { mission in
                             Label(mission.rawValue, systemImage: mission.iconName).tag(mission)
                         }
@@ -146,32 +187,35 @@ public struct AlarmEditSheet: View {
                         .pickerStyle(.segmented)
 
                         if missionType == .math {
-                            Stepper("Operaciones a resolver: \(problemCount)", value: $problemCount, in: 1...10)
+                            Stepper("Operaciones: \(problemCount)", value: $problemCount, in: 1...10)
                         }
                     }
                 } header: {
                     Text("Reto Anti-Sueño")
                 } footer: {
-                    Text("Exige superar operaciones matemáticas o acciones interactivas antes de apagar la alarma.")
+                    Text("Bloquea el apagado de la alarma hasta resolver el reto asignado.")
                 }
 
-                // Section 6: Snooze Settings (Apple 9-minute standard)
-                Section {
-                    Toggle("Permitir Postergación", isOn: $snoozeEnabled)
-                        .tint(.green)
-
-                    if snoozeEnabled {
-                        Picker("Duración del Snooze", selection: $snoozeDurationMinutes) {
-                            Text("5 minutos").tag(5)
-                            Text("9 minutos (Estándar Apple)").tag(9)
-                            Text("15 minutos").tag(15)
+                // Section 7: Destructive Delete Button (Apple Clock standard)
+                if alarmToEdit != nil {
+                    Section {
+                        Button(role: .destructive) {
+                            HapticManager.triggerNotification(.warning)
+                            onDelete?()
+                            dismiss()
+                        } label: {
+                            HStack {
+                                Spacer()
+                                Text("Eliminar alarma")
+                                    .font(.system(size: 17, weight: .regular))
+                                    .foregroundStyle(.red)
+                                Spacer()
+                            }
                         }
                     }
-                } footer: {
-                    Text("Las normativas de Apple HIG establecen un intervalo de postergación de 9 minutos por defecto.")
                 }
             }
-            .navigationTitle(alarmToEdit == nil ? "Nueva Alarma" : "Editar Alarma")
+            .navigationTitle(alarmToEdit == nil ? "Añadir alarma" : "Editar alarma")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -181,12 +225,14 @@ public struct AlarmEditSheet: View {
                         SoundEngine.shared.stop()
                         dismiss()
                     }
+                    .foregroundStyle(Color.orange)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Guardar") {
                         save()
                     }
                     .fontWeight(.semibold)
+                    .foregroundStyle(Color.orange)
                 }
             }
             .onAppear {
@@ -196,6 +242,14 @@ public struct AlarmEditSheet: View {
                 SoundEngine.shared.stop()
             }
         }
+    }
+
+    private var repeatSummaryText: String {
+        if repeatDays.isEmpty { return "Nunca" }
+        if repeatDays.count == 7 { return "Todos los días" }
+        if repeatDays == [.monday, .tuesday, .wednesday, .thursday, .friday] { return "Días laborables" }
+        if repeatDays == [.saturday, .sunday] { return "Fines de semana" }
+        return repeatDays.sorted().map { $0.mediumName }.joined(separator: ", ")
     }
 
     private func presetChip(_ title: String, action: @escaping () -> Void) -> some View {

@@ -12,7 +12,7 @@ public struct AlarmRowView: View {
         alarm: Alarm,
         isSelected: Bool = false,
         onToggle: @escaping () -> Void,
-        onTestSound: @escaping () -> Void,
+        onTestSound: @escaping () -> Void = {},
         onTriggerChallenge: @escaping () -> Void = {},
         onSelect: @escaping () -> Void
     ) {
@@ -26,125 +26,84 @@ public struct AlarmRowView: View {
 
     public var body: some View {
         Button(action: onSelect) {
-            HStack(alignment: .center, spacing: 14) {
+            HStack(alignment: .center, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
-                    // Weekday indicators (D L M M J V S) like reference design
-                    HStack(spacing: 8) {
-                        ForEach(Weekday.allCases) { day in
-                            let isActive = alarm.repeatDays.contains(day)
-                            Text(day.shortName)
-                                .font(.system(size: 11, weight: isActive ? .bold : .regular))
-                                .foregroundStyle(isActive ? (alarm.isEnabled ? Color.primary : Color.secondary) : Color.secondary.opacity(0.28))
-                        }
-                    }
-                    .padding(.bottom, 2)
-
-                    // Apple Clock massive digital time
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    // Apple Clock massive digital time with AM/PM
+                    HStack(alignment: .firstTextBaseline, spacing: 5) {
                         Text(alarm.timeString)
-                            .font(.system(size: 42, weight: alarm.isEnabled ? .light : .thin, design: .default))
-                            .foregroundStyle(alarm.isEnabled ? Color.primary : Color.secondary.opacity(0.6))
+                            .font(.system(size: 48, weight: alarm.isEnabled ? .light : .thin, design: .default))
+                            .foregroundStyle(alarm.isEnabled ? Color.primary : Color.secondary.opacity(0.45))
+                            .monospacedDigit()
 
                         Text(alarm.isPM ? "p.m." : "a.m.")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(alarm.isEnabled ? Color.orange : Color.secondary.opacity(0.6))
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(alarm.isEnabled ? Color.orange : Color.secondary.opacity(0.45))
                     }
 
-                    // Label & repeat schedule
-                    HStack(spacing: 6) {
+                    // Label & repeat schedule in Apple Clock format
+                    HStack(spacing: 5) {
                         Text(alarm.label)
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(.primary)
+                            .font(.system(size: 14, weight: .regular))
+                            .foregroundStyle(alarm.isEnabled ? Color.primary : Color.secondary)
 
-                        Text("•")
+                        Text(",")
                             .foregroundStyle(.secondary)
 
                         Text(alarm.formattedRepeatDays)
-                            .font(.system(size: 12))
+                            .font(.system(size: 14, weight: .regular))
                             .foregroundStyle(.secondary)
                     }
 
-                    // Mission & Snooze Badges
-                    HStack(spacing: 6) {
-                        if alarm.missionType != .none {
-                            HStack(spacing: 3) {
-                                Image(systemName: alarm.missionType.iconName)
-                                    .font(.system(size: 10))
-                                Text("\(alarm.missionType.rawValue) (\(alarm.difficulty.rawValue))")
-                                    .font(.system(size: 10, weight: .semibold))
+                    // Anti-sleep challenge & Snooze indicator badges
+                    if alarm.missionType != .none || alarm.snoozeEnabled {
+                        HStack(spacing: 6) {
+                            if alarm.missionType != .none {
+                                HStack(spacing: 3) {
+                                    Image(systemName: alarm.missionType.iconName)
+                                        .font(.system(size: 10))
+                                    Text("\(alarm.missionType.rawValue) (\(alarm.difficulty.rawValue))")
+                                        .font(.system(size: 10, weight: .semibold))
+                                }
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 3)
+                                .foregroundStyle(Color.purple)
+                                .background(Color.purple.opacity(0.12))
+                                .clipShape(Capsule())
                             }
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .foregroundStyle(Color.purple)
-                            .background(Color.purple.opacity(0.12))
-                            .clipShape(Capsule())
-                        }
 
-                        if alarm.snoozeEnabled {
-                            HStack(spacing: 2) {
-                                Image(systemName: "clock.arrow.circlepath")
-                                    .font(.system(size: 9))
-                                Text("\(alarm.snoozeDurationMinutes)m")
-                                    .font(.system(size: 10, weight: .medium))
+                            if alarm.snoozeEnabled {
+                                HStack(spacing: 3) {
+                                    Image(systemName: "clock.arrow.circlepath")
+                                        .font(.system(size: 9))
+                                    Text("\(alarm.snoozeDurationMinutes)m")
+                                        .font(.system(size: 10, weight: .medium))
+                                }
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 3)
+                                .foregroundStyle(.secondary)
+                                .background(Color.secondary.opacity(0.12))
+                                .clipShape(Capsule())
                             }
-                            .padding(.horizontal, 5)
-                            .padding(.vertical, 2)
-                            .foregroundStyle(.secondary)
-                            .background(Color.secondary.opacity(0.1))
-                            .clipShape(RoundedRectangle(cornerRadius: 4))
                         }
+                        .padding(.top, 2)
                     }
-                    .padding(.top, 2)
                 }
 
                 Spacer()
 
-                // Actions: Challenge Trigger, Audio Preview & Native iOS Switch
-                HStack(spacing: 10) {
-                    Button(action: onTriggerChallenge) {
-                        Image(systemName: "bolt.fill")
-                            .font(.system(size: 14))
-                            .foregroundStyle(Color.orange)
-                            .padding(8)
-                            .background(Color.orange.opacity(0.14))
-                            .clipShape(Circle())
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Probar alarma y reto de desactivación")
-
-                    Button(action: onTestSound) {
-                        Image(systemName: "speaker.wave.2.fill")
-                            .font(.system(size: 14))
-                            .foregroundStyle(Color.blue)
-                            .padding(8)
-                            .background(Color.blue.opacity(0.1))
-                            .clipShape(Circle())
-                    }
-                    .buttonStyle(.borderless)
-                    .accessibilityLabel("Previsualizar tono")
-
-                    Toggle("", isOn: Binding(
-                        get: { alarm.isEnabled },
-                        set: { _ in onToggle() }
-                    ))
-                    .labelsHidden()
-                    .toggleStyle(SwitchToggleStyle(tint: .green))
-                }
+                // Standard iOS Green Switch with accessible touch target
+                Toggle("", isOn: Binding(
+                    get: { alarm.isEnabled },
+                    set: { _ in onToggle() }
+                ))
+                .labelsHidden()
+                .toggleStyle(SwitchToggleStyle(tint: .green))
+                .frame(minWidth: 51, minHeight: 44)
+                .accessibilityLabel(alarm.isEnabled ? "Desactivar alarma \(alarm.label) de las \(alarm.timeString)" : "Activar alarma \(alarm.label) de las \(alarm.timeString)")
             }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 14)
-            .background {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    #if os(iOS)
-                    .fill(isSelected ? Color.blue.opacity(0.08) : Color(uiColor: .secondarySystemGroupedBackground))
-                    #else
-                    .fill(isSelected ? Color.blue.opacity(0.08) : Color.secondary.opacity(0.1))
-                    #endif
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .stroke(isSelected ? Color.blue.opacity(0.3) : Color.primary.opacity(0.04), lineWidth: 1)
-                    )
-            }
+            .padding(.vertical, 10)
+            .padding(.horizontal, 16)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

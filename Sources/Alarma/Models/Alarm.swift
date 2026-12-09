@@ -181,9 +181,9 @@ public struct Alarm: Identifiable, Codable, Hashable, Sendable {
     }
 
     public var formattedRepeatDays: String {
-        if repeatDays.isEmpty { return "Una sola vez" }
+        if repeatDays.isEmpty { return "Nunca" }
         if repeatDays.count == 7 { return "Todos los días" }
-        if repeatDays == [.monday, .tuesday, .wednesday, .thursday, .friday] { return "Días laborales" }
+        if repeatDays == [.monday, .tuesday, .wednesday, .thursday, .friday] { return "Días laborables" }
         if repeatDays == [.saturday, .sunday] { return "Fines de semana" }
         return repeatDays.sorted().map { $0.mediumName }.joined(separator: ", ")
     }

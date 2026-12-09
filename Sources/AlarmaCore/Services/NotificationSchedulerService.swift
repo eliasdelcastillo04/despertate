@@ -89,13 +89,43 @@ extension NotificationSchedulerProtocol {
 /// Production notification scheduler backed by `UNUserNotificationCenter` with a 48-notification sliding window cap.
 public final class UNNotificationScheduler: NotificationSchedulerProtocol, @unchecked Sendable {
     public static let categoryIdentifier = "ALARM_RING_CATEGORY"
+    public static let snoozeActionIdentifier = "ALARM_SNOOZE_ACTION"
+    public static let stopActionIdentifier = "ALARM_STOP_ACTION"
     public static let maxScheduledNotifications = 48
 
     public init() {}
 
     public func requestAuthorization() async throws -> Bool {
         let center = UNUserNotificationCenter.current()
-        return try await center.requestAuthorization(options: [.alert, .sound, .badge])
+        registerCategories()
+        var options: UNAuthorizationOptions = [.alert, .sound, .badge]
+        #if os(iOS)
+        if #available(iOS 15.0, *) {
+            options.insert(.timeSensitive)
+        }
+        #endif
+        return try await center.requestAuthorization(options: options)
+    }
+
+    public func registerCategories() {
+        let center = UNUserNotificationCenter.current()
+        let snoozeAction = UNNotificationAction(
+            identifier: Self.snoozeActionIdentifier,
+            title: "Posponer (9 min)",
+            options: []
+        )
+        let stopAction = UNNotificationAction(
+            identifier: Self.stopActionIdentifier,
+            title: "Resolver reto",
+            options: [.foreground]
+        )
+        let category = UNNotificationCategory(
+            identifier: Self.categoryIdentifier,
+            actions: [snoozeAction, stopAction],
+            intentIdentifiers: [],
+            options: [.customDismissAction]
+        )
+        center.setNotificationCategories([category])
     }
 
     public func scheduleAlarm(_ alarm: Alarm) async throws {
@@ -142,6 +172,11 @@ public final class UNNotificationScheduler: NotificationSchedulerProtocol, @unch
         content.categoryIdentifier = Self.categoryIdentifier
         content.sound = UNNotificationSound(named: UNNotificationSoundName(descriptor.soundName))
         content.userInfo = ["alarmId": descriptor.alarmId.uuidString]
+        #if os(iOS)
+        if #available(iOS 15.0, *) {
+            content.interruptionLevel = .timeSensitive
+        }
+        #endif
 
         var components = DateComponents()
         components.hour = descriptor.hour

@@ -5,30 +5,32 @@ public struct AlarmListView: View {
     @State private var editingAlarm: Alarm?
     @State private var isShowingNewSheet: Bool = false
 
+    #if os(iOS)
+    @Environment(\.editMode) private var editMode
+    #endif
+
     public init(viewModel: AlarmViewModel) {
         self.viewModel = viewModel
     }
 
     public var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 18) {
-                    // Hero Next Alarm Countdown
-                    if let next = viewModel.nextActiveAlarm {
-                        nextAlarmBanner(next)
-                    }
-
-                    // Alarms List Section
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack {
-                            Text("Todas las Alarmas (\(viewModel.alarms.count))")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                            Spacer()
+            Group {
+                if viewModel.alarms.isEmpty {
+                    emptyStateView
+                } else {
+                    List {
+                        // Hero Next Alarm Countdown
+                        if let next = viewModel.nextActiveAlarm {
+                            Section {
+                                nextAlarmBanner(next)
+                                    .listRowInsets(EdgeInsets())
+                                    .listRowBackground(Color.clear)
+                            }
                         }
-                        .padding(.horizontal, 4)
 
-                        LazyVStack(spacing: 12) {
+                        // Alarms Section (Apple Clock grouped style)
+                        Section {
                             ForEach(viewModel.alarms) { alarm in
                                 AlarmRowView(
                                     alarm: alarm,
@@ -46,6 +48,36 @@ public struct AlarmListView: View {
                                         editingAlarm = alarm
                                     }
                                 )
+                                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                    Button(role: .destructive) {
+                                        viewModel.deleteAlarm(alarm)
+                                    } label: {
+                                        Label("Eliminar", systemImage: "trash")
+                                    }
+
+                                    Button {
+                                        viewModel.duplicateAlarm(alarm)
+                                    } label: {
+                                        Label("Duplicar", systemImage: "doc.on.doc")
+                                    }
+                                    .tint(.blue)
+                                }
+                                .swipeActions(edge: .leading) {
+                                    Button {
+                                        viewModel.triggerAlarm(alarm)
+                                    } label: {
+                                        Label("Probar Reto", systemImage: "bolt.fill")
+                                    }
+                                    .tint(.orange)
+
+                                    Button {
+                                        viewModel.previewSound(alarm.sound, volume: alarm.volume)
+                                    } label: {
+                                        Label("Escuchar", systemImage: "speaker.wave.2.fill")
+                                    }
+                                    .tint(.indigo)
+                                }
                                 .contextMenu {
                                     Button {
                                         viewModel.triggerAlarm(alarm)
@@ -72,72 +104,41 @@ public struct AlarmListView: View {
                                     }
                                 }
                             }
-                        }
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 12)
-            }
-            #if os(iOS)
-            .background(Color(uiColor: .systemGroupedBackground))
-            #else
-            .background(Color.secondary.opacity(0.06))
-            #endif
-            .navigationTitle("Alarmas")
-            .toolbar {
-                ToolbarItem(placement: .navigation) {
-                    Menu {
-                        ForEach(AppTheme.allCases) { theme in
-                            Button {
-                                viewModel.selectedTheme = theme
-                            } label: {
-                                HStack {
-                                    Label(theme.rawValue, systemImage: theme.iconName)
-                                    if viewModel.selectedTheme == theme {
-                                        Image(systemName: "checkmark")
-                                    }
+                            .onDelete { indexSet in
+                                for index in indexSet {
+                                    let alarm = viewModel.alarms[index]
+                                    viewModel.deleteAlarm(alarm)
                                 }
                             }
+                        } header: {
+                            Text("Todas las alarmas (\(viewModel.alarms.count))")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(.secondary)
                         }
-                    } label: {
-                        HStack(spacing: 5) {
-                            Image(systemName: viewModel.selectedTheme.iconName)
-                                .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(viewModel.selectedTheme == .dark ? Color.orange : Color.blue)
-                            Text(viewModel.selectedTheme.rawValue)
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundStyle(.primary)
-                        }
-                        .padding(.horizontal, 9)
-                        .padding(.vertical, 5)
-                        .background(Color.secondary.opacity(0.12))
-                        .clipShape(Capsule())
                     }
-                    .accessibilityLabel("Seleccionar tema de la app")
+                    #if os(iOS)
+                    .listStyle(.insetGrouped)
+                    #else
+                    .listStyle(.plain)
+                    #endif
+                }
+            }
+            .navigationTitle("Alarmas")
+            .toolbar {
+                #if os(iOS)
+                ToolbarItem(placement: .topBarLeading) {
+                    EditButton()
+                        .foregroundStyle(Color.orange)
                 }
 
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    toolbarTrailingItems
+                }
+                #else
                 ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        isShowingNewSheet = true
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(Color.orange)
-                    }
+                    toolbarTrailingItems
                 }
-
-                ToolbarItem(placement: .automatic) {
-                    Button {
-                        viewModel.isShowingChatSheet = true
-                    } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: "sparkles")
-                            Text("IA")
-                        }
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Color.purple)
-                    }
-                }
+                #endif
             }
             .sheet(isPresented: $isShowingNewSheet) {
                 AlarmEditSheet { newAlarm in
@@ -145,11 +146,98 @@ public struct AlarmListView: View {
                 }
             }
             .sheet(item: $editingAlarm) { alarm in
-                AlarmEditSheet(alarmToEdit: alarm) { updated in
+                AlarmEditSheet(alarmToEdit: alarm, onSave: { updated in
                     viewModel.saveAlarm(updated)
-                }
+                }, onDelete: {
+                    viewModel.deleteAlarm(alarm)
+                })
             }
         }
+    }
+
+    @ViewBuilder
+    private var toolbarTrailingItems: some View {
+        HStack(spacing: 12) {
+            Menu {
+                ForEach(AppTheme.allCases) { theme in
+                    Button {
+                        viewModel.selectedTheme = theme
+                    } label: {
+                        HStack {
+                            Label(theme.rawValue, systemImage: theme.iconName)
+                            if viewModel.selectedTheme == theme {
+                                Image(systemName: "checkmark")
+                            }
+                        }
+                    }
+                }
+            } label: {
+                Image(systemName: viewModel.selectedTheme.iconName)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.orange)
+            }
+            .accessibilityLabel("Seleccionar tema de la app")
+
+            Button {
+                viewModel.isShowingChatSheet = true
+            } label: {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Color.purple)
+            }
+            .accessibilityLabel("Consultar asistente IA")
+
+            Button {
+                isShowingNewSheet = true
+            } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color.orange)
+            }
+            .accessibilityLabel("Añadir nueva alarma")
+        }
+    }
+
+    private var emptyStateView: some View {
+        VStack(spacing: 16) {
+            Spacer()
+
+            Image(systemName: "alarm")
+                .font(.system(size: 64, weight: .ultraLight))
+                .foregroundStyle(.secondary.opacity(0.7))
+
+            Text("No hay alarmas")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(.primary)
+
+            Text("Toca el botón + en la esquina superior para programar tu primera alarma con retos interactivos.")
+                .font(.system(size: 14))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 40)
+
+            Button {
+                isShowingNewSheet = true
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "plus")
+                    Text("Añadir alarma")
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 12)
+                .background(Color.orange)
+                .clipShape(Capsule())
+            }
+            .padding(.top, 8)
+
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #if os(iOS)
+        .background(Color(uiColor: .systemGroupedBackground))
+        #endif
     }
 
     private func nextAlarmBanner(_ alarm: Alarm) -> some View {
