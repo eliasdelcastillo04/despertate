@@ -1,0 +1,466 @@
+<!doctype html>
+<html
+  lang="es"
+  data-title-es="Alarma Retos — Despierta de verdad con retos interactivos"
+  data-title-en="Alarma Retos — Wake up for real with interactive challenges"
+  data-desc-es="Alarma Retos es una alarma nativa para iOS 26 con retos matemáticos e interactivos, sin cuentas, sin anuncios y sin rastreo."
+  data-desc-en="Alarma Retos is a native iOS 26 alarm with math and interactive wake-up challenges. No accounts, no ads, no tracking."
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Alarma Retos es una alarma nativa para iOS 26 con retos matemáticos e interactivos, sin cuentas, sin anuncios y sin rastreo.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b1024">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Alarma Retos">
+    <meta property="og:description" content="La alarma que no se calla hasta que superas tu reto.">
+    <title>Alarma Retos — Despierta de verdad con retos interactivos</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="Alarma Retos">
+          <img src="assets/favicon.svg" alt="" width="34" height="34">
+          <span>Alarma Retos</span>
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+          <a href="index.html#retos" data-es="Retos" data-en="Challenges">Retos</a>
+          <a href="index.html#privacidad" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+          <a href="support.html" data-es="Soporte" data-en="Support">Soporte</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div>
+            <div data-lang="es" lang="es">
+              <p class="eyebrow">Hecha para iOS 26 · AlarmKit</p>
+              <h1 id="hero-title">Despierta de verdad.<br><span class="gradient-text">Cada mañana.</span></h1>
+              <p class="lead">Alarma Retos es una alarma nativa para iPhone que no se calla hasta que superas un reto interactivo. Sin cuentas, sin anuncios y sin rastreo: todo ocurre en tu dispositivo.</p>
+            </div>
+            <div data-lang="en" lang="en" hidden>
+              <p class="eyebrow">Built for iOS 26 · AlarmKit</p>
+              <h1>Wake up for real.<br><span class="gradient-text">Every morning.</span></h1>
+              <p class="lead">Alarma Retos is a native iPhone alarm that won&rsquo;t stop ringing until you beat an interactive challenge. No accounts, no ads, no tracking — everything happens on your device.</p>
+            </div>
+
+            <div class="btn-row">
+              <span class="btn btn-primary" aria-disabled="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg>
+                <span data-es="Próximamente en App Store" data-en="Coming soon to the App Store">Próximamente en App Store</span>
+              </span>
+              <a class="btn btn-ghost" href="#retos" data-es="Ver los 5 retos" data-en="See the 5 challenges">Ver los 5 retos</a>
+            </div>
+
+            <ul class="chips" role="list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                <span data-es="Sin cuentas" data-en="No accounts">Sin cuentas</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                <span data-es="Sin anuncios" data-en="No ads">Sin anuncios</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                <span data-es="Cero rastreo" data-en="Zero tracking">Cero rastreo</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                <span data-es="Datos solo en tu iPhone" data-en="Data stays on your iPhone">Datos solo en tu iPhone</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Phone mockup -->
+          <div class="phone-stage" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="screen-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+                  <span data-es="Bloqueo activo: supera el reto" data-en="Locked in: beat the challenge">Bloqueo activo: supera el reto</span>
+                </div>
+                <div class="bell-wrap">
+                  <span class="bell-ring"></span>
+                  <span class="bell-core">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 2.1H4.4L6 16.5Z"/><path d="M10 20.6a2.1 2.1 0 0 0 4.1 0"/></svg>
+                  </span>
+                </div>
+                <div class="screen-time">06:30</div>
+                <div class="screen-label" data-es="Trabajo · Alarma sonando" data-en="Work · Alarm ringing">Trabajo · Alarma sonando</div>
+                <div class="screen-card">
+                  <div class="screen-card-title" data-es="Reto: Cálculo mental" data-en="Challenge: Mental math">Reto: Cálculo mental</div>
+                  <div class="screen-math">12 × 7 = ?</div>
+                  <div class="answers">
+                    <span>72</span>
+                    <span class="is-correct">84</span>
+                    <span>96</span>
+                    <span>68</span>
+                  </div>
+                </div>
+                <div class="screen-ghost" data-es="Salida de emergencia" data-en="Emergency exit">Salida de emergencia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RETOS ============ -->
+      <section class="section" id="retos" aria-labelledby="retos-title">
+        <div class="wrap">
+          <div data-lang="es" lang="es">
+            <div class="section-head">
+              <p class="eyebrow">5 retos</p>
+              <h2 id="retos-title">Cinco retos.<br>Una sola salida.</h2>
+              <p class="lead">Elige el reto que quieres superar para apagar cada alarma. Todos están diseñados para despertar de verdad, no para resolverse con los ojos cerrados.</p>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 8h7M8.5 12h2.2M13.3 12h2.2M8.5 16h2.2M13.3 16h2.2"/></svg>
+                </div>
+                <h3>Cálculo mental</h3>
+                <p>Resuelve sumas, restas, multiplicaciones y divisiones con dificultad fácil, media o difícil. Cada fallo añade una breve pausa antes de continuar.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="8" height="14" rx="2"/><path d="M4 8.5c-1.2 2.2-1.2 4.8 0 7M20 8.5c1.2 2.2 1.2 4.8 0 7"/></svg>
+                </div>
+                <h3>Agitar iPhone</h3>
+                <p>Sacude el teléfono con energía hasta completar la barra. El acelerómetro solo se usa mientras el reto está en pantalla y no guarda ningún movimiento.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+                </div>
+                <h3>Secuencia de memoria</h3>
+                <p>Observa la secuencia de colores en la cuadrícula 2×2 y repítela en el orden correcto. Un pequeño ejercicio para que tu cerebro arranque.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg>
+                </div>
+                <h3>Toques rápidos</h3>
+                <p>Toca la pantalla sin parar para llenar la barra antes de que la inactividad la haga retroceder. Velocidad y constancia.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.5h5"/></svg>
+                </div>
+                <h3>Mantener presionado</h3>
+                <p>Mantén pulsado el botón durante toda la cuenta regresiva. Si sueltas antes de tiempo, el progreso vuelve a cero.</p>
+              </article>
+            </div>
+          </div>
+
+          <div data-lang="en" lang="en" hidden>
+            <div class="section-head">
+              <p class="eyebrow">5 challenges</p>
+              <h2>Five challenges.<br>One way out.</h2>
+              <p class="lead">Pick the challenge you must beat to turn off each alarm. Every one is designed to actually wake you up — not to be solved with your eyes closed.</p>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 8h7M8.5 12h2.2M13.3 12h2.2M8.5 16h2.2M13.3 16h2.2"/></svg>
+                </div>
+                <h3>Mental math</h3>
+                <p>Solve addition, subtraction, multiplication and division at easy, medium or hard level. Each wrong answer adds a short cool-down before you can continue.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="8" height="14" rx="2"/><path d="M4 8.5c-1.2 2.2-1.2 4.8 0 7M20 8.5c1.2 2.2 1.2 4.8 0 7"/></svg>
+                </div>
+                <h3>Shake iPhone</h3>
+                <p>Shake the phone vigorously until the bar is full. The accelerometer is used only while the challenge is on screen and never stores your movement.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+                </div>
+                <h3>Memory sequence</h3>
+                <p>Watch the color sequence on the 2×2 grid and repeat it in the exact order. A quick brain warm-up before you get out of bed.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.8"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/></svg>
+                </div>
+                <h3>Rapid taps</h3>
+                <p>Tap the screen rapidly to fill the bar before inactivity makes it shrink back. Speed and consistency.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.5h5"/></svg>
+                </div>
+                <h3>Hold countdown</h3>
+                <p>Hold the button down for the entire countdown. Let go early and your progress resets to zero.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section class="section-tight section" aria-labelledby="how-title">
+        <div class="wrap">
+          <div data-lang="es" lang="es">
+            <div class="section-head">
+              <p class="eyebrow">Cómo funciona</p>
+              <h2 id="how-title">Alarma nativa, sin trucos de batería.</h2>
+            </div>
+            <div class="card-grid cols-3">
+              <article class="card">
+                <div class="step-num" aria-hidden="true">1</div>
+                <h3>Programa tu alarma</h3>
+                <p>Elige hora, días, sonido y el reto que quieres superar para apagarla. El volumen de vista previa es independiente del volumen de la alarma del sistema.</p>
+              </article>
+              <article class="card">
+                <div class="step-num" aria-hidden="true">2</div>
+                <h3>Suena con AlarmKit</h3>
+                <p>iOS 26 se encarga del audio del sistema a la hora exacta, incluso con la pantalla bloqueada o en silencio. La app no mantiene audio ni temporizadores en segundo plano.</p>
+              </article>
+              <article class="card">
+                <div class="step-num" aria-hidden="true">3</div>
+                <h3>Supera el reto y listo</h3>
+                <p>Completa el reto para detener la alarma. Si de verdad necesitas una salida —por ejemplo, un imprevisto— usa la salida de emergencia con su código de 6 caracteres.</p>
+              </article>
+            </div>
+          </div>
+          <div data-lang="en" lang="en" hidden>
+            <div class="section-head">
+              <p class="eyebrow">How it works</p>
+              <h2>Native alarm, no battery tricks.</h2>
+            </div>
+            <div class="card-grid cols-3">
+              <article class="card">
+                <div class="step-num" aria-hidden="true">1</div>
+                <h3>Schedule your alarm</h3>
+                <p>Choose the time, days, sound and the challenge you must beat to stop it. Preview volume is separate from the system alarm volume.</p>
+              </article>
+              <article class="card">
+                <div class="step-num" aria-hidden="true">2</div>
+                <h3>Rings with AlarmKit</h3>
+                <p>iOS 26 owns the system alarm audio at the exact time, even when the phone is locked or silenced. The app keeps no background audio or timers alive.</p>
+              </article>
+              <article class="card">
+                <div class="step-num" aria-hidden="true">3</div>
+                <h3>Beat the challenge</h3>
+                <p>Complete the challenge to stop the alarm. If you truly need a way out — an emergency, for example — use the 2-step emergency exit with its 6-character code.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRIVACY ============ -->
+      <section class="section" id="privacidad" aria-labelledby="privacy-title">
+        <div class="wrap">
+          <div data-lang="es" lang="es">
+            <div class="section-head">
+              <p class="eyebrow">Privacidad por diseño</p>
+              <h2 id="privacy-title">Tus mañanas son tuyas.<br>Tus datos también.</h2>
+              <p class="lead">Alarma Retos no tiene servidores, cuentas ni analítica. Solo necesita tu iPhone para funcionar.</p>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="10" rx="2.5"/><path d="M9 10V7.5a3 3 0 0 1 6 0V10"/></svg>
+                </div>
+                <h3>Todo se queda en tu iPhone</h3>
+                <p>Alarmas, registros de despertar y ajustes se guardan solo en tu dispositivo y en su App Group. Nada sale de tu teléfono.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 3v5.2c0 4.3-2.8 7.7-7 8.8-4.2-1.1-7-4.5-7-8.8V6.5l7-3Z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg>
+                </div>
+                <h3>Cero rastreo</h3>
+                <p>Sin anuncios, sin SDKs de terceros, sin identificadores publicitarios y sin datos personales. No recopilamos nada.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="14" height="9" rx="2"/><path d="M20.5 10.5v3M7 10.5v3M10.5 10.5v3"/></svg>
+                </div>
+                <h3>Batería en paz</h3>
+                <p>AlarmKit gestiona el sonido del sistema: sin sesiones de audio nocturnas, sin notificaciones legacy y sin temporizadores en segundo plano.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16.2v.3"/></svg>
+                </div>
+                <h3>Salida de emergencia accesible</h3>
+                <p>Dos pasos y un código de 6 caracteres, compatible con VoiceOver, para desactivar la alarma sin completar el reto cuando de verdad lo necesitas.</p>
+              </article>
+            </div>
+            <p style="margin-top: 22px;"><a href="privacy.html">Leer la política de privacidad completa →</a></p>
+          </div>
+
+          <div data-lang="en" lang="en" hidden>
+            <div class="section-head">
+              <p class="eyebrow">Privacy by design</p>
+              <h2>Your mornings are yours.<br>Your data too.</h2>
+              <p class="lead">Alarma Retos has no servers, no accounts and no analytics. It only needs your iPhone to work.</p>
+            </div>
+            <div class="card-grid">
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="12" height="10" rx="2.5"/><path d="M9 10V7.5a3 3 0 0 1 6 0V10"/></svg>
+                </div>
+                <h3>Everything stays on your iPhone</h3>
+                <p>Alarms, wake logs and settings are stored only on your device and its App Group. Nothing leaves your phone.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 3v5.2c0 4.3-2.8 7.7-7 8.8-4.2-1.1-7-4.5-7-8.8V6.5l7-3Z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></svg>
+                </div>
+                <h3>Zero tracking</h3>
+                <p>No ads, no third-party SDKs, no advertising identifiers and no personal data. We collect nothing.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="14" height="9" rx="2"/><path d="M20.5 10.5v3M7 10.5v3M10.5 10.5v3"/></svg>
+                </div>
+                <h3>Battery-friendly</h3>
+                <p>AlarmKit handles system alarm audio: no overnight audio sessions, no legacy notifications and no background timers.</p>
+              </article>
+              <article class="card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5M12 16.2v.3"/></svg>
+                </div>
+                <h3>Accessible emergency exit</h3>
+                <p>A 2-step flow with a 6-character code, VoiceOver compatible, to dismiss the alarm without completing the challenge when you really need to.</p>
+              </article>
+            </div>
+            <p style="margin-top: 22px;"><a href="privacy.html">Read the full privacy policy →</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section-tight section" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div data-lang="es" lang="es">
+            <div class="section-head">
+              <p class="eyebrow">Preguntas frecuentes</p>
+              <h2 id="faq-title">Antes de dormir.</h2>
+            </div>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>¿Necesito crear una cuenta?</summary>
+                <div class="faq-answer"><p>No. Alarma Retos funciona sin cuentas, sin registro y sin conexión a internet.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Suena con la pantalla bloqueada y el iPhone en silencio?</summary>
+                <div class="faq-answer"><p>Sí, la alarma usa AlarmKit, el sistema nativo de alarmas de iOS 26, así que suena a la hora exacta aunque el teléfono esté bloqueado o en modo silencio. Ten en cuenta una configuración del sistema: si activas &ldquo;Requerir Face ID&rdquo; para Alarmas en Ajustes, iOS puede impedir que suene con el teléfono bloqueado.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Qué pasa si no puedo resolver el reto?</summary>
+                <div class="faq-answer"><p>Puedes usar la salida de emergencia: una confirmación en dos pasos con un código de 6 caracteres. Es accesible con VoiceOver y no está pensada para saltarse el reto a escondidas.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Dónde se guardan mis alarmas y estadísticas?</summary>
+                <div class="faq-answer"><p>Solo en tu iPhone. No hay servidores ni nube, y las métricas se calculan localmente a partir de tus despertares reales.</p></div>
+              </details>
+            </div>
+          </div>
+          <div data-lang="en" lang="en" hidden>
+            <div class="section-head">
+              <p class="eyebrow">Frequently asked questions</p>
+              <h2>Before you sleep.</h2>
+            </div>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>Do I need to create an account?</summary>
+                <div class="faq-answer"><p>No. Alarma Retos works without accounts, sign-up or an internet connection.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Does it ring with the screen locked and the iPhone silenced?</summary>
+                <div class="faq-answer"><p>Yes. The alarm uses AlarmKit, Apple&rsquo;s native iOS 26 alarm framework, so it rings at the exact time even when the phone is locked or silenced. Keep one system setting in mind: if you turn on &ldquo;Require Face ID&rdquo; for Alarms in Settings, iOS may prevent it from ringing while the phone is locked.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>What if I can&rsquo;t solve the challenge?</summary>
+                <div class="faq-answer"><p>You can use the emergency exit: a 2-step confirmation with a 6-character code. It is VoiceOver accessible and it is not meant to be a sneaky way around the challenge.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Where are my alarms and stats stored?</summary>
+                <div class="faq-answer"><p>Only on your iPhone. There are no servers or cloud, and your metrics are calculated locally from your real wake-ups.</p></div>
+              </details>
+            </div>
+          </div>
+          <p style="margin-top: 22px;"><a href="support.html" data-es="Ver todas las preguntas de soporte →" data-en="See all support questions →">Ver todas las preguntas de soporte →</a></p>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="section-tight section" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="cta-band">
+            <div>
+              <div data-lang="es" lang="es">
+                <h2 id="cta-title">Muy pronto en la App Store.</h2>
+                <p class="lead">Alarma Retos está en preparación para iPhone con iOS 26 o superior. Mientras tanto, puedes revisar la política de privacidad y la ayuda.</p>
+              </div>
+              <div data-lang="en" lang="en" hidden>
+                <h2>Coming soon to the App Store.</h2>
+                <p class="lead">Alarma Retos is being prepared for iPhone with iOS 26 or later. In the meantime, feel free to read the privacy policy and support pages.</p>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top: 0;">
+              <a class="btn btn-primary" href="support.html" data-es="Centro de soporte" data-en="Support center">Centro de soporte</a>
+              <a class="btn btn-ghost" href="privacy.html" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <img src="assets/favicon.svg" alt="" width="34" height="34">
+              <span>Alarma Retos</span>
+            </a>
+            <p data-es="Alarma nativa para iOS 26 con retos interactivos para despertar de verdad. Sin cuentas, sin anuncios, sin rastreo." data-en="A native iOS 26 alarm with interactive challenges to really wake you up. No accounts, no ads, no tracking.">Alarma nativa para iOS 26 con retos interactivos para despertar de verdad. Sin cuentas, sin anuncios, sin rastreo.</p>
+          </div>
+          <div class="footer-col">
+            <h3 data-es="App" data-en="App">App</h3>
+            <ul>
+              <li><a href="index.html#retos" data-es="Retos" data-en="Challenges">Retos</a></li>
+              <li><a href="index.html#privacidad" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
+              <li><a href="index.html#faq-title" data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 data-es="Legal y soporte" data-en="Legal &amp; support">Legal y soporte</h3>
+            <ul>
+              <li><a href="privacy.html" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></li>
+              <li><a href="terms.html" data-es="Términos de uso" data-en="Terms of use">Términos de uso</a></li>
+              <li><a href="support.html" data-es="Soporte" data-en="Support">Soporte</a></li>
+              <li><a href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Elias Del Castillo</span>
+          <span data-es="Hecha para iPhone con iOS 26 o superior." data-en="Made for iPhone with iOS 26 or later.">Hecha para iPhone con iOS 26 o superior.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

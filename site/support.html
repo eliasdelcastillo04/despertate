@@ -1,0 +1,386 @@
+<!doctype html>
+<html
+  lang="es"
+  data-title-es="Soporte — Alarma Retos"
+  data-title-en="Support — Alarma Retos"
+  data-desc-es="Ayuda y soporte de Alarma Retos: permisos de AlarmKit, alarmas que no suenan, retos, salida de emergencia, privacidad y contacto."
+  data-desc-en="Alarma Retos help and support: AlarmKit permissions, alarms not ringing, challenges, emergency exit, privacy and contact."
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ayuda y soporte de Alarma Retos: permisos de AlarmKit, alarmas que no suenan, retos, salida de emergencia, privacidad y contacto.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0b1024">
+    <title>Soporte — Alarma Retos</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="Alarma Retos">
+          <img src="assets/favicon.svg" alt="" width="34" height="34">
+          <span>Alarma Retos</span>
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+          <a href="index.html#retos" data-es="Retos" data-en="Challenges">Retos</a>
+          <a href="index.html#privacidad" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+          <a href="support.html" aria-current="page" data-es="Soporte" data-en="Support">Soporte</a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap page-hero">
+        <div data-lang="es" lang="es">
+          <p class="eyebrow">Ayuda</p>
+          <h1>Centro de soporte</h1>
+          <p class="lead">Respuestas rápidas para que tu alarma suene cuando tiene que sonar. Si no encuentras lo que buscas, escríbenos.</p>
+        </div>
+        <div data-lang="en" lang="en" hidden>
+          <p class="eyebrow">Help</p>
+          <h1>Support center</h1>
+          <p class="lead">Quick answers to keep your alarm ringing when it should. If you can&rsquo;t find what you need, email us.</p>
+        </div>
+      </div>
+
+      <div class="wrap legal-layout">
+        <!-- ESPAÑOL -->
+        <div class="legal-body" data-lang="es" lang="es">
+          <div class="contact-card">
+            <div>
+              <h2 style="margin-bottom: 4px;">¿Necesitas ayuda?</h2>
+              <p>Escríbenos y te responderemos lo antes posible (normalmente en 1–2 días hábiles). Indica tu modelo de iPhone, versión de iOS y qué estabas haciendo cuando ocurrió el problema.</p>
+              <p style="margin-top: 8px;"><a class="inline-email" href="mailto:eliasdc100@gmail.com?subject=Soporte%20Alarma%20Retos">eliasdc100@gmail.com</a></p>
+            </div>
+            <div class="btn-row" style="margin-top: 0;">
+              <a class="btn btn-primary" href="mailto:eliasdc100@gmail.com?subject=Soporte%20Alarma%20Retos">Escribir a soporte</a>
+              <a class="btn btn-ghost" href="https://github.com/eliasdelcastillo04/despertate/issues" rel="noopener">Reportar en GitHub</a>
+            </div>
+          </div>
+
+          <div class="faq-group" style="margin-top: 44px;">
+            <h2>Primeros pasos</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>¿Qué dispositivos y versiones son compatibles?</summary>
+                <div class="faq-answer"><p>Alarma Retos está diseñada para <strong>iPhone con iOS 26 o superior</strong>. No hay versión para iPad, Apple Watch ni Android. La app usa AlarmKit y Live Activities de iOS 26.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cómo concedo el permiso de AlarmKit?</summary>
+                <div class="faq-answer"><p>La primera vez que abras la app o crees una alarma, iOS te pedirá permiso para que Alarma Retos programe alarmas. Acepta la solicitud. Si lo rechazaste por error, abre la app, entra en <strong>Ajustes</strong> (botón de engranaje) y pulsa <strong>Abrir Ajustes</strong> para activar el permiso de Alarmas; las alarmas no pueden sonar con la pantalla bloqueada sin él.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cómo pruebo los retos sin esperar a la hora de la alarma?</summary>
+                <div class="faq-answer"><p>En la lista de alarmas, cada alarma tiene un botón para <strong>Probar</strong> (también en el menú contextual como &ldquo;Probar Alarma y Reto&rdquo;). Al pulsarlo se abre de inmediato la pantalla de alarma con su reto activo. Esas pruebas se marcan como registro de prueba y <strong>no contaminan tus métricas</strong>.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Alarmas y sonido</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>Mi alarma no sonó. ¿Qué reviso?</summary>
+                <div class="faq-answer">
+                  <p>Comprueba estos puntos en orden:</p>
+                  <ul>
+                    <li>Que el permiso de AlarmKit esté concedido (Ajustes de la app &gt; Abrir Ajustes).</li>
+                    <li>Que el iPhone no esté apagado o sin batería.</li>
+                    <li>Que en <strong>Ajustes de iOS &gt; Alarmas</strong> no tengas activado <strong>&ldquo;Requerir Face ID&rdquo;</strong>: con esa opción activa, iOS puede impedir que cualquier alarma suene con el teléfono bloqueado. Desactívala y vuelve a probar.</li>
+                    <li>Que la alarma esté activada y que su hora y días de repetición sean correctos.</li>
+                    <li>Pulsa <strong>Probar</strong> en la alarma para verificar que el reto y el sonido funcionan.</li>
+                  </ul>
+                  <p>Si sigue sin sonar, escríbenos con tu modelo de iPhone y versión de iOS.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Suena con el iPhone en silencio o con Enfoque activo?</summary>
+                <div class="faq-answer"><p>Sí. Al usar AlarmKit, la alarma es gestionada por iOS 26 como una alarma del sistema: suena a la hora exacta aunque el interruptor de silencio esté activado o tengas un modo de Enfoque. Recuerda la excepción de &ldquo;Requerir Face ID&rdquo; para Alarmas en Ajustes.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Por qué vuelve a sonar después de pulsar Stop?</summary>
+                <div class="faq-answer"><p>Es el <strong>vigilante de respaldo</strong>. Si pulsas Stop en la alerta del sistema sin resolver el reto, la app programa una alarma de respaldo única que vuelve a sonar en menos de un minuto para evitar que te quedes dormido. Si vuelves a la app y avanzas en el reto, el plazo se desplaza; al completar el reto o usar la salida de emergencia, se cancela. La sesión tiene un máximo de 45 minutos.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Qué es la posposición?</summary>
+                <div class="faq-answer"><p>Si activas la posposición en una alarma, aparecerá el botón <strong>Posponer</strong> en la pantalla de alarma activa con la duración que hayas configurado (por defecto 9 minutos). Al posponer se registra el resultado como &ldquo;pospuesto&rdquo; y la alarma se reprograma.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>El volumen de vista previa no cambia el volumen de la alarma.</summary>
+                <div class="faq-answer"><p>Es intencional: el control &ldquo;Volumen de vista previa&rdquo; solo afecta a la reproducción de prueba dentro de la app. El volumen real de la alarma del sistema se controla en <strong>Ajustes &gt; Sonidos y vibraciones</strong> de iOS.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cómo funcionan las Live Activities y la Dynamic Island?</summary>
+                <div class="faq-answer"><p>Con una alarma activa, la app muestra su estado en la pantalla bloqueada y en la Dynamic Island: hora, reto pendiente y vigilante de respaldo. Si no ves nada, verifica que las Live Activities estén permitidas en <strong>Ajustes &gt; Alarma Retos &gt; Live Activities</strong>.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Retos y salida de emergencia</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>¿Qué retos hay disponibles?</summary>
+                <div class="faq-answer">
+                  <ul>
+                    <li><strong>Cálculo mental:</strong> resuelve las operaciones del nivel elegido.</li>
+                    <li><strong>Agitar iPhone:</strong> sacude el teléfono hasta completar la barra.</li>
+                    <li><strong>Secuencia de memoria:</strong> repite el orden de colores de la cuadrícula 2×2.</li>
+                    <li><strong>Toques rápidos:</strong> toca la pantalla para llenar la barra antes de que se enfríe.</li>
+                    <li><strong>Mantener presionado:</strong> mantén pulsado el botón durante toda la cuenta regresiva.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>El reto &ldquo;Agitar iPhone&rdquo; no detecta mis sacudidas.</summary>
+                <div class="faq-answer"><p>Ese reto necesita el permiso de <strong>Movimiento y ejercicio</strong>. Actívalo en <strong>Ajustes de iOS &gt; Privacidad y seguridad &gt; Movimiento y fitness &gt; Alarma Retos</strong>. Si lo prefieres, puedes cambiar la alarma para usar otro reto que no dependa de sensores.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cómo funciona la salida de emergencia?</summary>
+                <div class="faq-answer">
+                  <p>En la pantalla de alarma activa pulsa <strong>Salida de emergencia</strong>. Se abre una confirmación en dos pasos:</p>
+                  <ol>
+                    <li>Lee la explicación y pulsa <strong>Entendido, continuar</strong>.</li>
+                    <li>Escribe el <strong>código de 6 caracteres</strong> que se muestra (puedes copiarlo con el botón Copiar código). No distingue mayúsculas de minúsculas ni espacios.</li>
+                  </ol>
+                  <p>Si el código no coincide, la alarma sigue sonando. Si coincide, la alarma y el vigilante se detienen y el resultado se registra como salida de emergencia, que es distinto de completar el reto. Es totalmente accesible con VoiceOver.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Puedo ver mis estadísticas de despertares?</summary>
+                <div class="faq-answer"><p>Sí. La pestaña <strong>Métricas</strong> muestra estadísticas calculadas solo con tus despertares reales: hora media, racha, consistencia, posposiciones y tasa de completado. Las pruebas lanzadas con &ldquo;Probar&rdquo; no cuentan. Hasta que completas tu primera alarma real, verás un estado vacío honesto.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Datos, privacidad y diagnóstico</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>¿Dónde se guardan mis datos?</summary>
+                <div class="faq-answer"><p>Solo en tu iPhone, en el almacenamiento local de la app y su App Group. No hay cuentas ni servidores. Consulta la <a href="privacy.html">Política de Privacidad</a> para el detalle completo.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cómo borro mis datos?</summary>
+                <div class="faq-answer"><p>Puedes borrar alarmas individuales desde la lista de alarmas. Para eliminar todo (alarmas, registros y ajustes), desinstala Alarma Retos; iOS borra el contenedor local y el del App Group.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Cómo exporto los diagnósticos para soporte?</summary>
+                <div class="faq-answer"><p>Abre <strong>Ajustes &gt; Diagnósticos</strong>, pulsa <strong>Cargar diagnósticos</strong> y luego <strong>Exportar diagnósticos</strong> o <strong>Copiar diagnósticos</strong>. Se incluyen los últimos registros del subsistema <code>com.personal.alarma</code> (2 horas, máximo 200 líneas) con datos sensibles redactados. Solo se comparten si tú lo decides.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Resolver problemas</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>La app se cierra o funciona de forma extraña.</summary>
+                <div class="faq-answer"><p>Reinicia el iPhone y actualiza a la última versión de iOS 26 disponible. Si el problema continúa, exporta los diagnósticos desde Ajustes y envíanoslos junto con una descripción de lo que ocurrió. Ten en cuenta que desinstalar la app borra tus alarmas y registros locales.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿Puedo usar la app en inglés?</summary>
+                <div class="faq-answer"><p>Sí. Alarma Retos está disponible en <strong>español e inglés</strong>; sigue el idioma configurado en tu iPhone.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>¿La app funciona sin conexión?</summary>
+                <div class="faq-answer"><p>Sí. Alarma Retos no necesita internet para programar alarmas, mostrar retos ni calcular métricas. Todo funciona sin conexión y sin enviar datos.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENGLISH -->
+        <div class="legal-body" data-lang="en" lang="en" hidden>
+          <div class="contact-card">
+            <div>
+              <h2 style="margin-bottom: 4px;">Need help?</h2>
+              <p>Email us and we&rsquo;ll get back to you as soon as possible (usually within 1–2 business days). Please include your iPhone model, iOS version and what you were doing when the issue happened.</p>
+              <p style="margin-top: 8px;"><a class="inline-email" href="mailto:eliasdc100@gmail.com?subject=Alarma%20Retos%20support">eliasdc100@gmail.com</a></p>
+            </div>
+            <div class="btn-row" style="margin-top: 0;">
+              <a class="btn btn-primary" href="mailto:eliasdc100@gmail.com?subject=Alarma%20Retos%20support">Email support</a>
+              <a class="btn btn-ghost" href="https://github.com/eliasdelcastillo04/despertate/issues" rel="noopener">Report on GitHub</a>
+            </div>
+          </div>
+
+          <div class="faq-group" style="margin-top: 44px;">
+            <h2>Getting started</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>Which devices and versions are supported?</summary>
+                <div class="faq-answer"><p>Alarma Retos is designed for <strong>iPhone with iOS 26 or later</strong>. There is no iPad, Apple Watch or Android version. The app uses AlarmKit and Live Activities from iOS 26.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How do I grant AlarmKit permission?</summary>
+                <div class="faq-answer"><p>The first time you open the app or create an alarm, iOS asks for permission to let Alarma Retos schedule alarms. Accept the request. If you declined it by mistake, open the app, go to <strong>Settings</strong> (gear button) and tap <strong>Open Settings</strong> to enable the Alarms permission; alarms cannot ring while locked without it.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How can I test the challenges without waiting for the alarm time?</summary>
+                <div class="faq-answer"><p>In the alarm list, each alarm has a <strong>Try</strong> button (also available in the context menu as &ldquo;Try Alarm &amp; Challenge&rdquo;). Tapping it opens the alarm screen with its challenge right away. Those trials are logged as test entries and <strong>do not affect your metrics</strong>.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Alarms and sound</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>My alarm didn&rsquo;t ring. What should I check?</summary>
+                <div class="faq-answer">
+                  <p>Check these points in order:</p>
+                  <ul>
+                    <li>AlarmKit permission is granted (in-app Settings &gt; Open Settings).</li>
+                    <li>Your iPhone is not powered off or out of battery.</li>
+                    <li>In <strong>iOS Settings &gt; Alarms</strong>, <strong>&ldquo;Require Face ID&rdquo;</strong> is not enabled: with that option on, iOS may prevent any alarm from ringing while the phone is locked. Turn it off and try again.</li>
+                    <li>The alarm is enabled and its time and repeat days are correct.</li>
+                    <li>Tap <strong>Try</strong> on the alarm to verify that the challenge and sound work.</li>
+                  </ul>
+                  <p>If it still doesn&rsquo;t ring, email us with your iPhone model and iOS version.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Does it ring when the iPhone is silenced or Focus is on?</summary>
+                <div class="faq-answer"><p>Yes. Because it uses AlarmKit, the alarm is handled by iOS 26 as a system alarm: it rings at the exact time even if the ring/silent switch is set to silent or a Focus mode is active. Remember the &ldquo;Require Face ID&rdquo; exception for Alarms in Settings.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Why does it ring again after I tap Stop?</summary>
+                <div class="faq-answer"><p>That is the <strong>backup watchdog</strong>. If you tap Stop on the system alert without completing the challenge, the app schedules a single backup alarm that rings again in under a minute so you don&rsquo;t oversleep. If you return to the app and make progress on the challenge, the deadline slides forward; completing the challenge or using the emergency exit cancels it. A session lasts at most 45 minutes.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>What is snooze?</summary>
+                <div class="faq-answer"><p>If you enable snooze on an alarm, a <strong>Snooze</strong> button appears on the ringing screen with the duration you configured (9 minutes by default). Snoozing logs the outcome as &ldquo;snoozed&rdquo; and reschedules the alarm.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Preview volume doesn&rsquo;t change the alarm volume.</summary>
+                <div class="faq-answer"><p>That is intentional: the &ldquo;Preview volume&rdquo; slider only affects test playback inside the app. The actual system alarm volume is controlled in iOS <strong>Settings &gt; Sounds &amp; Haptics</strong>.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How do Live Activities and the Dynamic Island work?</summary>
+                <div class="faq-answer"><p>While an alarm is active, the app shows its status on the Lock Screen and in the Dynamic Island: time, pending challenge and backup watchdog. If you don&rsquo;t see it, make sure Live Activities are allowed in <strong>Settings &gt; Alarma Retos &gt; Live Activities</strong>.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Challenges and emergency exit</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>Which challenges are available?</summary>
+                <div class="faq-answer">
+                  <ul>
+                    <li><strong>Mental math:</strong> solve the problems for the selected difficulty.</li>
+                    <li><strong>Shake iPhone:</strong> shake the phone until the bar is full.</li>
+                    <li><strong>Memory sequence:</strong> repeat the color order on the 2×2 grid.</li>
+                    <li><strong>Rapid taps:</strong> tap the screen to fill the bar before it decays.</li>
+                    <li><strong>Hold countdown:</strong> hold the button for the whole countdown.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>The &ldquo;Shake iPhone&rdquo; challenge doesn&rsquo;t detect my shakes.</summary>
+                <div class="faq-answer"><p>That challenge needs <strong>Motion &amp; Fitness</strong> permission. Enable it in <strong>iOS Settings &gt; Privacy &amp; Security &gt; Motion &amp; Fitness &gt; Alarma Retos</strong>. If you prefer, switch the alarm to another challenge that doesn&rsquo;t rely on sensors.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How does the emergency exit work?</summary>
+                <div class="faq-answer">
+                  <p>On the ringing screen, tap <strong>Emergency exit</strong>. A 2-step confirmation opens:</p>
+                  <ol>
+                    <li>Read the explanation and tap <strong>Got it, continue</strong>.</li>
+                    <li>Type the displayed <strong>6-character code</strong> (you can copy it with the Copy code button). It is case-insensitive and ignores spaces.</li>
+                  </ol>
+                  <p>If the code doesn&rsquo;t match, the alarm keeps ringing. If it matches, the alarm and watchdog stop and the outcome is logged as an emergency exit, which is different from completing the challenge. It is fully VoiceOver accessible.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Can I see my wake-up stats?</summary>
+                <div class="faq-answer"><p>Yes. The <strong>Metrics</strong> tab shows stats calculated only from your real wake-ups: average time, streak, consistency, snoozes and completion rate. Trials launched with &ldquo;Try&rdquo; don&rsquo;t count. Until you complete your first real alarm, you&rsquo;ll see an honest empty state.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Data, privacy and diagnostics</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>Where is my data stored?</summary>
+                <div class="faq-answer"><p>Only on your iPhone, in the app&rsquo;s local storage and its App Group. There are no accounts or servers. See the <a href="privacy.html">Privacy Policy</a> for full details.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How do I delete my data?</summary>
+                <div class="faq-answer"><p>You can delete individual alarms from the alarm list. To remove everything (alarms, logs and settings), uninstall Alarma Retos; iOS deletes the local and App Group containers.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How do I export diagnostics for support?</summary>
+                <div class="faq-answer"><p>Open <strong>Settings &gt; Diagnostics</strong>, tap <strong>Load diagnostics</strong>, then <strong>Export diagnostics</strong> or <strong>Copy diagnostics</strong>. It includes the recent logs from subsystem <code>com.personal.alarma</code> (2 hours, up to 200 lines) with sensitive data redacted. It is only shared if you decide to.</p></div>
+              </details>
+            </div>
+          </div>
+
+          <div class="faq-group">
+            <h2>Troubleshooting</h2>
+            <div class="faq">
+              <details class="faq-item">
+                <summary>The app crashes or behaves strangely.</summary>
+                <div class="faq-answer"><p>Restart your iPhone and update to the latest available iOS 26 version. If the issue persists, export diagnostics from Settings and send them to us with a description of what happened. Keep in mind that uninstalling the app deletes your local alarms and logs.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Can I use the app in Spanish?</summary>
+                <div class="faq-answer"><p>Yes. Alarma Retos is available in <strong>Spanish and English</strong> and follows the language configured on your iPhone.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Does the app work offline?</summary>
+                <div class="faq-answer"><p>Yes. Alarma Retos doesn&rsquo;t need the internet to schedule alarms, show challenges or calculate metrics. It works offline and without sending data.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <img src="assets/favicon.svg" alt="" width="34" height="34">
+              <span>Alarma Retos</span>
+            </a>
+            <p data-es="Alarma nativa para iOS 26 con retos interactivos para despertar de verdad. Sin cuentas, sin anuncios, sin rastreo." data-en="A native iOS 26 alarm with interactive challenges to really wake you up. No accounts, no ads, no tracking.">Alarma nativa para iOS 26 con retos interactivos para despertar de verdad. Sin cuentas, sin anuncios, sin rastreo.</p>
+          </div>
+          <div class="footer-col">
+            <h3 data-es="App" data-en="App">App</h3>
+            <ul>
+              <li><a href="index.html#retos" data-es="Retos" data-en="Challenges">Retos</a></li>
+              <li><a href="index.html#privacidad" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
+              <li><a href="index.html#faq-title" data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 data-es="Legal y soporte" data-en="Legal &amp; support">Legal y soporte</h3>
+            <ul>
+              <li><a href="privacy.html" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a></li>
+              <li><a href="terms.html" data-es="Términos de uso" data-en="Terms of use">Términos de uso</a></li>
+              <li><a href="support.html" data-es="Soporte" data-en="Support">Soporte</a></li>
+              <li><a href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Elias Del Castillo</span>
+          <span data-es="Hecha para iPhone con iOS 26 o superior." data-en="Made for iPhone with iOS 26 or later.">Hecha para iPhone con iOS 26 o superior.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
