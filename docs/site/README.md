@@ -58,9 +58,20 @@ El workflow de GitHub Pages ejecuta `scripts/build-site.sh` y `scripts/check-sit
 2. Añadir la sección de capturas reales y actualizar `og-image.png` si cambia el mensaje.
 3. Actualizar fechas de “Última actualización” en `privacy.html` y `terms.html`.
 
+## Identidad visual
+
+El sitio sigue el lenguaje editorial de `eliasdelcastillo.com`:
+
+- **Modo claro:** marfil cálido `#f7f4ee`, superficies `#fdfcf9`, azul Oxford `#182b49` y bronce `#8f7045`.
+- **Modo oscuro:** obsidiana `#0b0c0e`, marfil `#f4f1ea` y champagne `#c5a572`.
+- **Tipografía:** Archivo variable (400–800) autoalojada en `site/assets/fonts/archivo-latin.woff2` (sin peticiones externas).
+- **Componentes:** botones pill en mayúsculas con tracking, tarjetas bento con borde fino y sombra suave, etiquetas eyebrow con hairline, wordmark gigante en el footer.
+- **Tema claro/oscuro:** botón sol/luna en el header; se guarda en `localStorage['alarma-theme']` y se aplica antes del primer pintado con el script inline del `<head>`.
+- **Iconos y OG:** `favicon.svg`, `apple-touch-icon.png`, `favicon.ico` y `og-image.png` usan la misma paleta navy/bronce.
+
 ## Detalles técnicos
 
 - Los assets se versionan por contenido (sha256 corto) para evitar que un HTML nuevo use CSS/JS en caché de GitHub Pages (`max-age=600`).
-- Sin cookies, sin analítica, sin fuentes ni scripts externos. El idioma se guarda en `localStorage` y se refleja en `?lang=en` con `history.replaceState`.
+- Sin cookies, sin analítica, sin fuentes ni scripts externos. El idioma se guarda en `localStorage` y se refleja en `?lang=en` con `history.replaceState`; el tema se guarda en `localStorage['alarma-theme']`.
 - Las demos interactivas (cálculo, agitar, memoria, toques, mantener) no guardan datos ni programan alarmas; en iPhone el reto “Agitar” puede pedir permiso de movimiento para usar el sensor real.
 - Accesibilidad: `prefers-reduced-motion` desactiva autoplay y animaciones; las demos usan botones nativos y `aria-live` para resultados.

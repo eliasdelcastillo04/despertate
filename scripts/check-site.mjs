@@ -54,9 +54,12 @@ check(fs.existsSync(path.join(OUT, appleTouchFile)), 'fingerprinted apple-touch-
 check(fs.existsSync(path.join(OUT, faviconIcoFile)), 'fingerprinted favicon.ico exists', faviconIcoFile);
 check(fs.existsSync(path.join(OUT, ogFile)), 'fingerprinted OG image exists', ogFile);
 
-for (const extra of ['404.html', 'robots.txt', 'sitemap.xml', 'manifest.webmanifest']) {
+for (const extra of ['404.html', 'robots.txt', 'sitemap.xml', 'manifest.webmanifest', 'assets/fonts/archivo-latin.woff2']) {
   check(fs.existsSync(path.join(OUT, extra)), `extra file exists: ${extra}`);
 }
+const cssSource = fs.readFileSync(path.join(OUT, cssFile), 'utf8');
+check(cssSource.includes('archivo-latin.woff2'), 'stylesheet loads self-hosted Archivo font');
+check(cssSource.includes('html[data-theme="dark"]'), 'stylesheet has dark editorial theme');
 
 const idsByPage = {};
 for (const page of PAGES) {
@@ -65,6 +68,8 @@ for (const page of PAGES) {
   idsByPage[page] = ids;
   check(html.includes(cssFile), `${page} references fingerprinted CSS`);
   check(html.includes(jsFile), `${page} references fingerprinted JS`);
+  check(html.includes('data-theme-toggle'), `${page} has theme toggle`);
+  check(html.includes('alarma-theme'), `${page} initializes theme before paint`);
   check(html.includes(faviconFile.split(path.sep).join('/')), `${page} references fingerprinted favicon`);
   check(html.includes(appleTouchFile.split(path.sep).join('/')), `${page} references fingerprinted apple-touch-icon`);
   check(html.includes(faviconIcoFile), `${page} references fingerprinted favicon.ico`);
@@ -167,6 +172,7 @@ async function runBrowserChecks() {
     '.xml': 'application/xml; charset=utf-8',
     '.ico': 'image/x-icon',
     '.webmanifest': 'application/manifest+json; charset=utf-8',
+    '.woff2': 'font/woff2',
   };
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -387,6 +393,30 @@ async function runBrowserChecks() {
       check(/lang=en/.test(langState.en.search), 'language switch reflects ?lang=en in URL', langState.en.search);
       check(langState.es.lang === 'es' && !/lang=/.test(langState.es.search), 'language switch back to Spanish removes lang param', JSON.stringify(langState.es));
 
+      // Theme toggle (light <-> dark, persisted)
+      const themeState = await tab.evalJS(`(() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        const before = document.documentElement.getAttribute('data-theme') || 'light';
+        btn.click();
+        const dark = {
+          attr: document.documentElement.getAttribute('data-theme'),
+          stored: localStorage.getItem('alarma-theme'),
+          pressed: btn.getAttribute('aria-pressed')
+        };
+        btn.click();
+        const light = {
+          attr: document.documentElement.getAttribute('data-theme') || 'light',
+          stored: localStorage.getItem('alarma-theme'),
+          pressed: btn.getAttribute('aria-pressed')
+        };
+        return { before, dark, light };
+      })()`);
+      check(themeState.before === 'light', 'default theme is light ivory', JSON.stringify(themeState));
+      check(themeState.dark.attr === 'dark' && themeState.dark.stored === 'dark' && themeState.dark.pressed === 'true', 'theme toggle switches to dark and persists', JSON.stringify(themeState.dark));
+      check(themeState.light.attr === 'light' && themeState.light.stored === 'light' && themeState.light.pressed === 'false', 'theme toggle switches back to light', JSON.stringify(themeState.light));
+      const fontLoaded = await tab.evalJS(`document.fonts.ready.then(() => document.fonts.check('16px Archivo'))`);
+      check(fontLoaded === true, 'self-hosted Archivo font is active');
+
       // Interactive demos
       const demoState = await tab.evalJS(`(async () => {
         const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -405,7 +435,7 @@ async function runBrowserChecks() {
         // Shake: click simulate 5 times
         const shake = document.querySelector('[data-demo="shake"]');
         for (let i = 0; i < 5; i += 1) shake.querySelector('[data-demo-action]').click();
-        results.shake = { status: shake.querySelector('[data-demo-status]').textContent, resetHidden: shake.querySelector('[data-demo-reset]').hidden, progress: shake.querySelector('[data-demo-bar]').style.getPropertyValue('--progress') };
+        results.shake = { status: shake.querySelector('[data-demo-status]').textContent, resetHidden: shake.querySelector('[data-demo-reset]').hidden, progress: shake.querySelector('[data-demo-bar]').style.getPropertyValue('--progress'), sensorHidden: shake.querySelector('[data-demo-sensor]').hidden };
 
         // Taps: 12 clicks completes
         const taps = document.querySelector('[data-demo="taps"]');
@@ -440,6 +470,7 @@ async function runBrowserChecks() {
       check(/Correcto/.test(demoState.math.mathRight.status) && demoState.math.mathRight.resetHidden === false, 'math demo completes on correct answer', JSON.stringify(demoState.math.mathRight));
       check(/respuesta correcta/.test(demoState.mathAfterReset.status) && demoState.mathAfterReset.resetHidden === true, 'math demo reset works', JSON.stringify(demoState.mathAfterReset));
       check(/superado/.test(demoState.shake.status) && demoState.shake.resetHidden === false && parseFloat(demoState.shake.progress) === 1, 'shake demo completes after simulate clicks', JSON.stringify(demoState.shake));
+      check(demoState.shake.sensorHidden === true, 'shake sensor button stays hidden on desktop', JSON.stringify(demoState.shake));
       check(/superado/.test(demoState.taps.status) && demoState.taps.counter === '12/12' && demoState.taps.disabled === true, 'rapid taps demo completes after 12 taps', JSON.stringify(demoState.taps));
       check(/correcta/.test(demoState.memory.status) && demoState.memory.resetHidden === false, 'memory demo accepts correct sequence', JSON.stringify(demoState.memory));
       check(/superado/.test(demoState.hold.status) && demoState.hold.resetHidden === false && demoState.hold.time === '0', 'hold demo completes after holding 3 seconds', JSON.stringify(demoState.hold));

@@ -1,45 +1,68 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b1024">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
   <title>Página no encontrada — Alarma Retos</title>
+  <script>
+    try { if (localStorage.getItem('alarma-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
   <link rel="icon" href="/despertate/assets/favicon.svg" type="image/svg+xml">
   <style>
+    @font-face {
+      font-family: 'Archivo';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('/despertate/assets/fonts/archivo-latin.woff2') format('woff2');
+    }
+    :root, html[data-theme="light"] {
+      --bg: #f7f4ee; --surface: #fdfcf9; --text: #141619; --muted: #4a4e54;
+      --accent: #182b49; --accent-contrast: #fdfcf9; --gold: #8f7045;
+      --gold-soft: rgba(143,112,69,.11); --border: rgba(20,22,25,.1);
+      --border-strong: rgba(24,43,73,.24); --shadow: 0 24px 60px -26px rgba(24,43,73,.3);
+    }
+    html[data-theme="dark"] {
+      --bg: #0b0c0e; --surface: #121417; --text: #f4f1ea; --muted: #9ca3af;
+      --accent: #f4f1ea; --accent-contrast: #141619; --gold: #c5a572;
+      --gold-soft: rgba(197,165,114,.13); --border: rgba(244,241,234,.09);
+      --border-strong: rgba(197,165,114,.32); --shadow: 0 24px 60px -26px rgba(0,0,0,.6);
+    }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100vh; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      color: #f4f6ff;
+      font-family: 'Archivo', 'Arial Narrow', system-ui, -apple-system, sans-serif;
+      color: var(--text);
       background:
-        radial-gradient(900px 520px at 85% -10%, rgba(255,159,10,.2), transparent 62%),
-        radial-gradient(760px 480px at 5% 20%, rgba(88,76,255,.2), transparent 62%),
-        linear-gradient(165deg, #0b1024 0%, #060914 60%, #070a17 100%);
+        radial-gradient(900px 520px at 85% -10%, rgba(197,165,114,.22), transparent 62%),
+        radial-gradient(760px 480px at 5% 20%, rgba(24,43,73,.06), transparent 62%),
+        var(--bg);
       display: grid;
       place-items: center;
       padding: 28px;
       text-align: center;
     }
-    .wrap { max-width: 600px; }
-    .icon { width: 74px; height: 74px; border-radius: 18px; margin: 0 auto 26px; box-shadow: 0 14px 36px rgba(255,159,10,.28); }
-    .code { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #ffd08a; margin-bottom: 12px; }
-    h1 { margin: 0 0 14px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.1; }
-    h1 span { background: linear-gradient(100deg, #ffd089, #ff9f0a 45%, #ff6a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    p { margin: 0; color: #a9b2d0; font-size: 1.05rem; line-height: 1.65; }
-    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-    a.btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 999px; font-size: .96rem; font-weight: 700; text-decoration: none; }
-    a.primary { background: linear-gradient(135deg, #ff9f0a, #ff7a00); color: #17120a; box-shadow: 0 14px 32px rgba(255,140,0,.3); }
-    a.ghost { color: #f4f6ff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
-    a:focus-visible { outline: 3px solid #ff9f0a; outline-offset: 3px; }
+    .wrap { max-width: 620px; }
+    .icon { width: 68px; height: 68px; border-radius: 16px; margin: 0 auto 26px; box-shadow: 0 14px 34px -14px rgba(24,43,73,.55); }
+    .code { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    h1 { margin: 0 0 16px; font-size: clamp(2.1rem, 5.4vw, 3.3rem); letter-spacing: -.04em; line-height: 1; }
+    h1 span { color: var(--gold); }
+    p { margin: 0 auto; color: var(--muted); font-size: 1.04rem; line-height: 1.68; max-width: 46ch; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 26px; border-radius: 999px; font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; text-decoration: none; border: 1px solid transparent; }
+    a.primary { background: var(--accent); color: var(--accent-contrast); box-shadow: 0 10px 26px -12px rgba(24,43,73,.4); }
+    a.ghost { color: var(--text); background: transparent; border-color: var(--border-strong); }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
     [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <img class="icon" src="/despertate/assets/favicon.svg" alt="" width="74" height="74">
+    <img class="icon" src="/despertate/assets/favicon.svg" alt="" width="68" height="68">
     <div data-lang="es">
       <div class="code">Error 404</div>
       <h1>Esta página se quedó <span>dormida</span>.</h1>

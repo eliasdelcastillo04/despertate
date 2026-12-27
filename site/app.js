@@ -565,6 +565,40 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Light / dark theme toggle (persisted in localStorage)               */
+  /* ------------------------------------------------------------------ */
+
+  function initThemeToggle() {
+    var buttons = document.querySelectorAll('[data-theme-toggle]');
+    if (!buttons.length) return;
+
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function syncButtons() {
+      for (var i = 0; i < buttons.length; i += 1) {
+        buttons[i].setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+      }
+    }
+
+    for (var i = 0; i < buttons.length; i += 1) {
+      buttons[i].addEventListener('click', function () {
+        if (isDark()) document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', 'dark');
+        try {
+          window.localStorage.setItem('alarma-theme', isDark() ? 'dark' : 'light');
+        } catch (error) {
+          /* Ignore storage failures. */
+        }
+        syncButtons();
+      });
+    }
+
+    syncButtons();
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Back to top + copy email helpers                                    */
   /* ------------------------------------------------------------------ */
 
@@ -847,7 +881,8 @@
     if (
       sensorBtn &&
       typeof window.DeviceMotionEvent !== 'undefined' &&
-      typeof window.DeviceMotionEvent.requestPermission === 'function'
+      typeof window.DeviceMotionEvent.requestPermission === 'function' &&
+      (navigator.maxTouchPoints || 0) > 0
     ) {
       sensorBtn.hidden = false;
       sensorBtn.addEventListener('click', function () {
@@ -1186,6 +1221,7 @@
     initMobileCTA();
     initSupportFaq();
     initInteractiveDemos();
+    initThemeToggle();
   }
 
   if (document.readyState === 'loading') {
