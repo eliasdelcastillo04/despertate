@@ -17,3 +17,6 @@ dist/
 # Local tooling / cache
 .agents/
 graphify-out/
+
+# Public site build output
+_site/

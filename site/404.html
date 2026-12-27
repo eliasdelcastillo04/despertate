@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1024">
+  <title>Página no encontrada — Alarma Retos</title>
+  <link rel="icon" href="/despertate/assets/favicon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100vh; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: #f4f6ff;
+      background:
+        radial-gradient(900px 520px at 85% -10%, rgba(255,159,10,.2), transparent 62%),
+        radial-gradient(760px 480px at 5% 20%, rgba(88,76,255,.2), transparent 62%),
+        linear-gradient(165deg, #0b1024 0%, #060914 60%, #070a17 100%);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+    }
+    .wrap { max-width: 600px; }
+    .icon { width: 74px; height: 74px; border-radius: 18px; margin: 0 auto 26px; box-shadow: 0 14px 36px rgba(255,159,10,.28); }
+    .code { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #ffd08a; margin-bottom: 12px; }
+    h1 { margin: 0 0 14px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.1; }
+    h1 span { background: linear-gradient(100deg, #ffd089, #ff9f0a 45%, #ff6a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p { margin: 0; color: #a9b2d0; font-size: 1.05rem; line-height: 1.65; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 999px; font-size: .96rem; font-weight: 700; text-decoration: none; }
+    a.primary { background: linear-gradient(135deg, #ff9f0a, #ff7a00); color: #17120a; box-shadow: 0 14px 32px rgba(255,140,0,.3); }
+    a.ghost { color: #f4f6ff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
+    a:focus-visible { outline: 3px solid #ff9f0a; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="icon" src="/despertate/assets/favicon.svg" alt="" width="74" height="74">
+    <div data-lang="es">
+      <div class="code">Error 404</div>
+      <h1>Esta página se quedó <span>dormida</span>.</h1>
+      <p>No encontramos lo que buscabas. Vuelve al inicio o echa un vistazo a los retos de Alarma Retos.</p>
+      <div class="buttons">
+        <a class="btn primary" href="/despertate/">Volver al inicio</a>
+        <a class="btn ghost" href="/despertate/support.html">Soporte</a>
+      </div>
+    </div>
+    <div data-lang="en" hidden>
+      <div class="code">Error 404</div>
+      <h1>This page hit <span>snooze</span>.</h1>
+      <p>We couldn&rsquo;t find what you were looking for. Head back home or check out the Alarma Retos challenges.</p>
+      <div class="buttons">
+        <a class="btn primary" href="/despertate/">Back to home</a>
+        <a class="btn ghost" href="/despertate/support.html">Support</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var lang = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+      document.documentElement.lang = lang;
+      var blocks = document.querySelectorAll('[data-lang]');
+      for (var i = 0; i < blocks.length; i += 1) {
+        blocks[i].hidden = blocks[i].getAttribute('data-lang') !== lang;
+      }
+    })();
+  </script>
+</body>
+</html>
