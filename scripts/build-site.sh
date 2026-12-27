@@ -25,13 +25,15 @@ fingerprint() {
     hashed="${dir}/${stem}.${hash}${ext}"
   fi
   mv "$OUT/$rel" "$OUT/$hashed"
-  find "$OUT" -name '*.html' -print0 | xargs -0 perl -pi -e "s{\Q${rel}\E}{${hashed}}g"
+  find "$OUT" \( -name '*.html' -o -name '*.webmanifest' \) -print0 | xargs -0 perl -pi -e "s{\Q${rel}\E}{${hashed}}g"
   printf '%s -> %s\n' "$rel" "$hashed"
 }
 
 fingerprint "styles.css"
 fingerprint "app.js"
 fingerprint "assets/favicon.svg"
+fingerprint "assets/apple-touch-icon.png"
+fingerprint "favicon.ico"
 if [[ -f "$OUT/assets/og-image.png" ]]; then
   fingerprint "assets/og-image.png"
 fi

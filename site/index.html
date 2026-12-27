@@ -31,7 +31,9 @@
     <meta property="og:description" content="La alarma que no se calla hasta que superas tu reto.">
     <title>Alarma Retos — Despierta de verdad con retos interactivos</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
@@ -74,8 +76,8 @@
           <a href="support.html" data-es="Soporte" data-en="Support">Soporte</a>
         </nav>
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
-          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
-          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-set-lang="es" aria-pressed="true" aria-label="Cambiar a español" lang="es">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Switch to English" lang="en">EN</button>
         </div>
       </div>
     </header>
@@ -412,14 +414,18 @@
             <div class="panels">
               <!-- Panel: math -->
               <div class="tab-panel" id="panel-math" role="tabpanel" aria-labelledby="tab-math" data-panel="math">
-                <div class="demo">
+                <div class="demo" data-demo="math">
                   <div class="demo-math-card">
                     <div class="demo-math-q">12 × 7 = ?</div>
                     <div class="demo-math-grid">
-                      <span class="demo-math-opt">72</span>
-                      <span class="demo-math-opt correct">84</span>
-                      <span class="demo-math-opt">96</span>
-                      <span class="demo-math-opt">68</span>
+                      <button class="demo-math-opt" type="button" data-answer="72">72</button>
+                      <button class="demo-math-opt" type="button" data-answer="84" data-correct="true">84</button>
+                      <button class="demo-math-opt" type="button" data-answer="96">96</button>
+                      <button class="demo-math-opt" type="button" data-answer="68">68</button>
+                    </div>
+                    <p class="demo-status" data-demo-status aria-live="polite" data-es="¿Cuál es la respuesta correcta?" data-en="Which answer is correct?">¿Cuál es la respuesta correcta?</p>
+                    <div class="demo-actions">
+                      <button class="demo-reset" type="button" data-demo-reset data-es="Reintentar" data-en="Try again" hidden>Reintentar</button>
                     </div>
                   </div>
                 </div>
@@ -437,7 +443,7 @@
 
               <!-- Panel: shake -->
               <div class="tab-panel" id="panel-shake" role="tabpanel" aria-labelledby="tab-shake" data-panel="shake" hidden>
-                <div class="demo">
+                <div class="demo" data-demo="shake">
                   <div class="demo-shake-wrap">
                     <div class="demo-shake-stage">
                       <svg width="180" height="132" focusable="false" class="shake-arcs" viewBox="0 0 180 132" aria-hidden="true">
@@ -448,7 +454,13 @@
                       </svg>
                       <div class="demo-shake-phone"></div>
                     </div>
-                    <div class="demo-progress"><span></span></div>
+                    <div class="demo-progress" data-demo-bar style="--progress: 0;"><span></span></div>
+                    <p class="demo-status" data-demo-status aria-live="polite" data-es="Pulsa para simular una sacudida" data-en="Tap to simulate a shake">Pulsa para simular una sacudida</p>
+                    <div class="demo-actions">
+                      <button class="demo-action" type="button" data-demo-action data-es="Simular sacudida" data-en="Simulate shake">Simular sacudida</button>
+                      <button class="demo-action" type="button" data-demo-sensor hidden data-es="Activar sensor" data-en="Enable sensor">Activar sensor</button>
+                      <button class="demo-reset" type="button" data-demo-reset data-es="Reintentar" data-en="Try again" hidden>Reintentar</button>
+                    </div>
                   </div>
                 </div>
                 <div class="panel-copy">
@@ -465,12 +477,17 @@
 
               <!-- Panel: memory -->
               <div class="tab-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" data-panel="memory" hidden>
-                <div class="demo">
-                  <div class="demo-memory" aria-hidden="true">
-                    <span class="mem-tile"></span>
-                    <span class="mem-tile"></span>
-                    <span class="mem-tile"></span>
-                    <span class="mem-tile"></span>
+                <div class="demo" data-demo="memory">
+                  <div class="demo-memory">
+                    <button class="mem-tile" type="button" data-tile="0"><span class="sr-only" data-es="Color naranja" data-en="Orange">Color naranja</span></button>
+                    <button class="mem-tile" type="button" data-tile="1"><span class="sr-only" data-es="Color violeta" data-en="Purple">Color violeta</span></button>
+                    <button class="mem-tile" type="button" data-tile="2"><span class="sr-only" data-es="Color verde" data-en="Green">Color verde</span></button>
+                    <button class="mem-tile" type="button" data-tile="3"><span class="sr-only" data-es="Color rosa" data-en="Pink">Color rosa</span></button>
+                  </div>
+                  <p class="demo-status" data-demo-status aria-live="polite" data-es="Pulsa reproducir y repite la secuencia" data-en="Press play and repeat the sequence">Pulsa reproducir y repite la secuencia</p>
+                  <div class="demo-actions">
+                    <button class="demo-action" type="button" data-demo-action data-es="Reproducir secuencia" data-en="Play sequence">Reproducir secuencia</button>
+                    <button class="demo-reset" type="button" data-demo-reset data-es="Reintentar" data-en="Try again" hidden>Reintentar</button>
                   </div>
                 </div>
                 <div class="panel-copy">
@@ -487,10 +504,15 @@
 
               <!-- Panel: taps -->
               <div class="tab-panel" id="panel-taps" role="tabpanel" aria-labelledby="tab-taps" data-panel="taps" hidden>
-                <div class="demo">
+                <div class="demo" data-demo="taps">
                   <div class="demo-tap-wrap">
-                    <div class="tap-btn"><span data-es="Toca" data-en="Tap">Toca</span></div>
-                    <div class="demo-progress"><span></span></div>
+                    <button class="tap-btn" type="button" data-tap-button><span data-es="Toca" data-en="Tap">Toca</span></button>
+                    <div class="demo-progress" data-demo-bar style="--progress: 0;"><span></span></div>
+                    <span class="demo-counter" data-demo-counter aria-hidden="true">0/12</span>
+                    <p class="demo-status" data-demo-status aria-live="polite" data-es="Toca rápido hasta llenar la barra" data-en="Tap fast to fill the bar">Toca rápido hasta llenar la barra</p>
+                    <div class="demo-actions">
+                      <button class="demo-reset" type="button" data-demo-reset data-es="Reintentar" data-en="Try again" hidden>Reintentar</button>
+                    </div>
                   </div>
                 </div>
                 <div class="panel-copy">
@@ -507,16 +529,20 @@
 
               <!-- Panel: hold -->
               <div class="tab-panel" id="panel-hold" role="tabpanel" aria-labelledby="tab-hold" data-panel="hold" hidden>
-                <div class="demo">
+                <div class="demo" data-demo="hold">
                   <div class="demo-hold-wrap">
                     <div class="hold-ring" aria-hidden="true">
                       <svg width="150" height="150" focusable="false" viewBox="0 0 150 150">
                         <circle class="ring-bg" cx="75" cy="75" r="65"></circle>
-                        <circle class="ring-fg" cx="75" cy="75" r="65"></circle>
+                        <circle class="ring-fg" cx="75" cy="75" r="65" data-hold-ring></circle>
                       </svg>
-                      <span class="hold-time">3</span>
+                      <span class="hold-time" data-hold-time>3</span>
                     </div>
-                    <span class="hold-hint" data-es="Mantén pulsado" data-en="Hold the button">Mantén pulsado</span>
+                    <button class="hold-press-btn" type="button" data-hold-button data-es="Mantén pulsado" data-en="Hold the button">Mantén pulsado</button>
+                    <p class="demo-status" data-demo-status aria-live="polite" data-es="Mantén pulsado 3 segundos" data-en="Hold for 3 seconds">Mantén pulsado 3 segundos</p>
+                    <div class="demo-actions">
+                      <button class="demo-reset" type="button" data-demo-reset data-es="Reintentar" data-en="Try again" hidden>Reintentar</button>
+                    </div>
                   </div>
                 </div>
                 <div class="panel-copy">
@@ -531,6 +557,49 @@
                 </div>
               </div>
             </div>
+          </div>
+          <p class="showcase-note" data-reveal data-es="Demos interactivas: no programan alarmas ni guardan datos." data-en="Interactive demos: no alarms scheduled, no data stored.">Demos interactivas: no programan alarmas ni guardan datos.</p>
+        </div>
+      </section>
+
+
+      <!-- ============ FOR WHOM ============ -->
+      <section class="section-tight section personas" id="para-ti">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div data-lang="es" lang="es">
+              <p class="eyebrow">¿Es para ti?</p>
+              <h2>Si te cuesta despertar, no estás solo.</h2>
+              <p class="lead">Alarma Retos está pensada para tres tipos de mañana muy reconocibles.</p>
+            </div>
+            <div data-lang="en" lang="en" hidden>
+              <p class="eyebrow">Is it for you?</p>
+              <h2>If waking up is hard, you&rsquo;re not alone.</h2>
+              <p class="lead">Alarma Retos is built for three very recognizable kinds of mornings.</p>
+            </div>
+          </div>
+          <div class="card-grid cols-3">
+            <article class="card" data-reveal>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.6 1.6M5 3l2 2M19 3l-2 2"/></svg>
+              </div>
+              <h3 data-es="El que pospone cinco veces" data-en="The five-snooze champion">El que pospone cinco veces</h3>
+              <p data-es="Tu dedo encuentra el botón de posponer antes de que abras los ojos. Un reto activo te obliga a pensar antes de volver a la cama." data-en="Your finger finds the snooze button before your eyes are open. An active challenge makes you think before going back to sleep.">Tu dedo encuentra el botón de posponer antes de que abras los ojos. Un reto activo te obliga a pensar antes de volver a la cama.</p>
+            </article>
+            <article class="card" data-reveal data-delay="100">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8.5 14h3"/></svg>
+              </div>
+              <h3 data-es="Turnos y oposiciones" data-en="Shifts and big exams">Turnos y oposiciones</h3>
+              <p data-es="Para quien no puede permitirse llegar tarde: alarma fiable con AlarmKit, vigilante de respaldo único y un registro real de cada despertar." data-en="For anyone who can&rsquo;t afford to be late: a reliable AlarmKit alarm, a single backup watchdog and a real log of every wake-up.">Para quien no puede permitirse llegar tarde: alarma fiable con AlarmKit, vigilante de respaldo único y un registro real de cada despertar.</p>
+            </article>
+            <article class="card" data-reveal data-delay="200">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="15" height="9" rx="2"/><path d="M21.5 10.5v3M8 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></svg>
+              </div>
+              <h3 data-es="Quien cuida su batería" data-en="The battery-conscious sleeper">Quien cuida su batería</h3>
+              <p data-es="Sin audio nocturno ni temporizadores en segundo plano. Solo alarmas del sistema y Live Activities que se actualizan cuando hace falta." data-en="No overnight audio and no background timers. Just system alarms and Live Activities that update only when needed.">Sin audio nocturno ni temporizadores en segundo plano. Solo alarmas del sistema y Live Activities que se actualizan cuando hace falta.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -743,6 +812,20 @@
         </div>
       </section>
     </main>
+
+    <div class="mobile-cta" data-mobile-cta>
+      <div class="mobile-cta-text">
+        <strong data-es="Muy pronto en App Store" data-en="Coming soon to the App Store">Muy pronto en App Store</strong>
+        <span data-es="Alarma Retos · iPhone con iOS 26+" data-en="Alarma Retos · iPhone with iOS 26+">Alarma Retos · iPhone con iOS 26+</span>
+      </div>
+      <div class="mobile-cta-actions">
+        <a class="mobile-cta-link" href="support.html" data-es="Soporte" data-en="Support">Soporte</a>
+        <button class="mobile-cta-close" type="button" data-mobile-cta-close>
+          <span class="sr-only" data-es="Cerrar aviso" data-en="Dismiss notice">Cerrar aviso</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </div>
 
     <button class="back-to-top" type="button" data-back-to-top>
       <svg width="18" height="18" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>

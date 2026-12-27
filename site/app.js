@@ -97,8 +97,20 @@
     }
   }
 
+  function syncLanguageToURL(lang) {
+    try {
+      var url = new URL(window.location.href);
+      if (lang === 'en') url.searchParams.set('lang', 'en');
+      else url.searchParams.delete('lang');
+      window.history.replaceState(null, '', url.toString());
+    } catch (error) {
+      /* History API unavailable: ignore. */
+    }
+  }
+
   var currentLanguage = detectInitialLanguage();
   applyLanguage(currentLanguage);
+  syncLanguageToURL(currentLanguage);
 
   document.addEventListener('click', function (event) {
     var target = event.target.closest ? event.target.closest('[data-set-lang]') : null;
@@ -108,6 +120,7 @@
     currentLanguage = lang;
     applyLanguage(lang);
     persistLanguage(lang);
+    syncLanguageToURL(lang);
   });
 
   window.addEventListener('languagechange', function () {
@@ -120,6 +133,7 @@
     if (!hasSaved) {
       currentLanguage = normalize(navigator.language) || 'es';
       applyLanguage(currentLanguage);
+      syncLanguageToURL(currentLanguage);
     }
   });
 
@@ -133,6 +147,7 @@
     var timelineFill = document.querySelector('[data-timeline-fill]');
     var timeline = timelineFill ? timelineFill.closest('[data-timeline]') : null;
     var backToTop = document.querySelector('[data-back-to-top]');
+    var mobileCta = document.querySelector('[data-mobile-cta]');
     var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href*="#"]'));
     var ticking = false;
 
@@ -145,6 +160,23 @@
 
       if (backToTop) {
         backToTop.classList.toggle('is-visible', window.scrollY > 640);
+      }
+
+      if (mobileCta) {
+        var ctaDismissed = false;
+        try {
+          ctaDismissed = window.sessionStorage.getItem('alarma-cta-dismissed') === '1';
+        } catch (error) {
+          ctaDismissed = false;
+        }
+        var viewportH = window.innerHeight || 800;
+        var docH = document.documentElement.scrollHeight;
+        var showCta =
+          !ctaDismissed &&
+          window.innerWidth <= 760 &&
+          window.scrollY > viewportH * 0.4 &&
+          window.scrollY + viewportH < docH - 260;
+        mobileCta.classList.toggle('is-visible', showCta);
       }
 
       if (progressBar) {
@@ -548,6 +580,33 @@
     });
   }
 
+  function fallbackCopyText(text) {
+    try {
+      var textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopyText(text);
+      });
+    }
+    return fallbackCopyText(text);
+  }
+
   function initCopyEmail() {
     var buttons = document.querySelectorAll('[data-copy-email]');
     for (var i = 0; i < buttons.length; i += 1) {
@@ -555,9 +614,8 @@
         button.addEventListener('click', function () {
           var email = button.getAttribute('data-copy-email');
           var label = button.querySelector('span') || button;
-          if (!email || !navigator.clipboard || !navigator.clipboard.writeText) return;
-          navigator.clipboard
-            .writeText(email)
+          if (!email) return;
+          copyTextToClipboard(email)
             .then(function () {
               button.classList.add('is-copied');
               label.textContent = currentLanguage === 'es' ? 'Copiado ✓' : 'Copied ✓';
@@ -567,10 +625,550 @@
               }, 1800);
             })
             .catch(function () {
-              /* Clipboard blocked: leave the label unchanged. */
+              label.textContent = currentLanguage === 'es' ? 'No se pudo copiar' : 'Copy failed';
+              window.setTimeout(function () {
+                label.textContent = currentLanguage === 'es' ? 'Copiar email' : 'Copy email';
+              }, 1800);
             });
         });
       })(buttons[i]);
+    }
+  }
+
+  function initMobileCTA() {
+    var cta = document.querySelector('[data-mobile-cta]');
+    if (!cta) return;
+    var closeBtn = cta.querySelector('[data-mobile-cta-close]');
+    if (!closeBtn) return;
+    closeBtn.addEventListener('click', function () {
+      try {
+        window.sessionStorage.setItem('alarma-cta-dismissed', '1');
+      } catch (error) {
+        /* Ignore storage failures. */
+      }
+      cta.classList.remove('is-visible');
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Support FAQ search + category filters                               */
+  /* ------------------------------------------------------------------ */
+
+  function initSupportFaq() {
+    var toolsList = document.querySelectorAll('[data-support-tools]');
+    if (!toolsList.length) return;
+
+    for (var i = 0; i < toolsList.length; i += 1) {
+      (function (tools) {
+        var scope = tools.closest('[data-lang]') || tools.parentElement;
+        if (!scope) return;
+        var search = tools.querySelector('[data-faq-search]');
+        var chips = Array.prototype.slice.call(tools.querySelectorAll('[data-faq-chip]'));
+        var empty = scope.querySelector('[data-faq-empty]');
+        var groups = Array.prototype.slice.call(scope.querySelectorAll('.faq-group'));
+        var activeCategory = 'all';
+
+        function applyFilter() {
+          var query = search ? search.value.trim().toLowerCase() : '';
+          var anyVisible = false;
+
+          groups.forEach(function (group) {
+            var category = group.getAttribute('data-faq-category') || 'all';
+            var categoryMatches = activeCategory === 'all' || category === activeCategory;
+            var groupHasVisible = false;
+
+            Array.prototype.forEach.call(group.querySelectorAll('details.faq-item'), function (item) {
+              var text = (item.textContent || '').toLowerCase();
+              var matches = categoryMatches && (!query || text.indexOf(query) !== -1);
+              item.hidden = !matches;
+              if (matches) groupHasVisible = true;
+            });
+
+            group.hidden = !groupHasVisible;
+            if (groupHasVisible) anyVisible = true;
+          });
+
+          if (empty) empty.hidden = anyVisible;
+        }
+
+        if (search) search.addEventListener('input', applyFilter);
+
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            activeCategory = chip.getAttribute('data-faq-chip') || 'all';
+            chips.forEach(function (other) {
+              other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+            });
+            applyFilter();
+          });
+        });
+
+        applyFilter();
+      })(toolsList[i]);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Interactive challenge demos                                         */
+  /* ------------------------------------------------------------------ */
+
+  function setLocalizedText(element, es, en) {
+    if (!element) return;
+    element.setAttribute('data-es', es);
+    element.setAttribute('data-en', en);
+    element.textContent = currentLanguage === 'es' ? es : en;
+  }
+
+  function updateDemoStatus(root, es, en, kind) {
+    var status = root.querySelector('[data-demo-status]');
+    if (!status) return;
+    setLocalizedText(status, es, en);
+    status.classList.remove('is-success', 'is-error');
+    if (kind) status.classList.add(kind);
+  }
+
+  function initMathDemo(root) {
+    var options = Array.prototype.slice.call(root.querySelectorAll('.demo-math-opt'));
+    var reset = root.querySelector('[data-demo-reset]');
+    var card = root.querySelector('.demo-math-card');
+    var solved = false;
+
+    function resetMath() {
+      solved = false;
+      options.forEach(function (option) {
+        option.disabled = false;
+        option.classList.remove('correct', 'is-wrong');
+      });
+      if (reset) reset.hidden = true;
+      if (card) card.classList.remove('is-shaking');
+      updateDemoStatus(root, '¿Cuál es la respuesta correcta?', 'Which answer is correct?', null);
+    }
+
+    options.forEach(function (option) {
+      option.addEventListener('click', function () {
+        if (solved) return;
+        if (option.hasAttribute('data-correct')) {
+          solved = true;
+          option.classList.add('correct');
+          options.forEach(function (other) {
+            other.disabled = true;
+          });
+          if (reset) reset.hidden = false;
+          updateDemoStatus(root, '¡Correcto! Reto superado.', 'Correct! Challenge complete.', 'is-success');
+        } else {
+          option.classList.add('is-wrong');
+          if (card) {
+            card.classList.remove('is-shaking');
+            void card.offsetWidth;
+            card.classList.add('is-shaking');
+          }
+          updateDemoStatus(root, 'Casi. Inténtalo de nuevo.', 'Almost. Try again.', 'is-error');
+          window.setTimeout(function () {
+            option.classList.remove('is-wrong');
+          }, 500);
+        }
+      });
+    });
+
+    if (reset) reset.addEventListener('click', resetMath);
+  }
+
+  function initShakeDemo(root) {
+    var progress = 0;
+    var completed = false;
+    var motionAttached = false;
+    var lastShake = 0;
+    var bar = root.querySelector('[data-demo-bar]');
+    var action = root.querySelector('[data-demo-action]');
+    var sensorBtn = root.querySelector('[data-demo-sensor]');
+    var reset = root.querySelector('[data-demo-reset]');
+
+    function render() {
+      if (bar) bar.style.setProperty('--progress', String(progress));
+      if (action) action.disabled = completed;
+    }
+
+    function detachSensor() {
+      if (motionAttached) {
+        window.removeEventListener('devicemotion', onMotion);
+        motionAttached = false;
+      }
+    }
+
+    function complete() {
+      completed = true;
+      progress = 1;
+      render();
+      if (reset) reset.hidden = false;
+      updateDemoStatus(root, '¡Reto superado!', 'Challenge complete!', 'is-success');
+      detachSensor();
+    }
+
+    function addProgress(amount) {
+      if (completed) return;
+      progress = Math.min(1, progress + amount);
+      render();
+      if (progress >= 1) complete();
+    }
+
+    function resetShake() {
+      completed = false;
+      progress = 0;
+      render();
+      if (reset) reset.hidden = true;
+      updateDemoStatus(root, 'Pulsa para simular una sacudida', 'Tap to simulate a shake', null);
+    }
+
+    function onMotion(event) {
+      var acceleration = event.accelerationIncludingGravity || event.acceleration;
+      if (!acceleration) return;
+      var magnitude =
+        Math.abs(acceleration.x || 0) + Math.abs(acceleration.y || 0) + Math.abs(acceleration.z || 0);
+      var now = Date.now();
+      if (magnitude > 20 && now - lastShake > 120) {
+        lastShake = now;
+        addProgress(0.12);
+        if (!completed) {
+          updateDemoStatus(root, '¡Eso es! Sigue así…', "That's it! Keep going…", null);
+        }
+      }
+    }
+
+    if (action) {
+      action.addEventListener('click', function () {
+        if (completed) return;
+        addProgress(0.2);
+        if (!completed) updateDemoStatus(root, 'Sigue sacudiendo…', 'Keep shaking…', null);
+      });
+    }
+
+    if (reset) reset.addEventListener('click', resetShake);
+
+    if (
+      sensorBtn &&
+      typeof window.DeviceMotionEvent !== 'undefined' &&
+      typeof window.DeviceMotionEvent.requestPermission === 'function'
+    ) {
+      sensorBtn.hidden = false;
+      sensorBtn.addEventListener('click', function () {
+        window.DeviceMotionEvent.requestPermission()
+          .then(function (state) {
+            if (state === 'granted') {
+              motionAttached = true;
+              window.addEventListener('devicemotion', onMotion);
+              sensorBtn.hidden = true;
+              updateDemoStatus(root, 'Sensor activo: sacude el iPhone.', 'Sensor active: shake your iPhone.', null);
+            } else {
+              updateDemoStatus(
+                root,
+                'Permiso de movimiento denegado. Usa el botón de simular.',
+                'Motion permission denied. Use the simulate button.',
+                'is-error'
+              );
+            }
+          })
+          .catch(function () {
+            updateDemoStatus(
+              root,
+              'No se pudo activar el sensor. Usa el botón de simular.',
+              'Could not enable the sensor. Use the simulate button.',
+              'is-error'
+            );
+          });
+      });
+    }
+
+    render();
+  }
+
+  function initMemoryDemo(root) {
+    var tiles = Array.prototype.slice.call(root.querySelectorAll('.mem-tile'));
+    var action = root.querySelector('[data-demo-action]');
+    var reset = root.querySelector('[data-demo-reset]');
+    var sequence = [0, 2, 1, 3];
+    var step = 0;
+    var playing = false;
+    var inputEnabled = false;
+    var timers = [];
+
+    function clearTimers() {
+      timers.forEach(function (timer) {
+        window.clearTimeout(timer);
+      });
+      timers = [];
+    }
+
+    function lightTile(index, duration, cls) {
+      var tile = tiles[index];
+      if (!tile) return;
+      var className = cls || 'is-lit';
+      tile.classList.add(className);
+      timers.push(
+        window.setTimeout(function () {
+          tile.classList.remove(className);
+        }, duration)
+      );
+    }
+
+    function resetMemory() {
+      clearTimers();
+      step = 0;
+      playing = false;
+      inputEnabled = false;
+      tiles.forEach(function (tile) {
+        tile.classList.remove('is-lit', 'is-wrong');
+      });
+      if (reset) reset.hidden = true;
+      if (action) {
+        action.disabled = false;
+        setLocalizedText(action, 'Reproducir secuencia', 'Play sequence');
+      }
+      updateDemoStatus(root, 'Pulsa reproducir y repite la secuencia', 'Press play and repeat the sequence', null);
+    }
+
+    function playSequence() {
+      clearTimers();
+      step = 0;
+      inputEnabled = false;
+      playing = true;
+      tiles.forEach(function (tile) {
+        tile.classList.remove('is-lit', 'is-wrong');
+      });
+      if (reset) reset.hidden = true;
+      if (action) {
+        action.disabled = true;
+        setLocalizedText(action, 'Reproduciendo…', 'Playing…');
+      }
+      updateDemoStatus(root, 'Observa la secuencia…', 'Watch the sequence…', null);
+
+      sequence.forEach(function (tileIndex, index) {
+        timers.push(
+          window.setTimeout(function () {
+            lightTile(tileIndex, 380);
+          }, 300 + index * 560)
+        );
+      });
+
+      timers.push(
+        window.setTimeout(function () {
+          playing = false;
+          inputEnabled = true;
+          if (action) {
+            action.disabled = false;
+            setLocalizedText(action, 'Repetir', 'Replay');
+          }
+          updateDemoStatus(root, 'Ahora repítela en orden.', 'Now repeat it in order.', null);
+        }, 300 + sequence.length * 560 + 150)
+      );
+    }
+
+    tiles.forEach(function (tile, index) {
+      tile.addEventListener('click', function () {
+        if (!inputEnabled) {
+          updateDemoStatus(root, 'Primero pulsa reproducir.', 'Press play first.', null);
+          return;
+        }
+        if (index === sequence[step]) {
+          step += 1;
+          lightTile(index, 200);
+          if (step >= sequence.length) {
+            inputEnabled = false;
+            if (reset) reset.hidden = false;
+            updateDemoStatus(root, '¡Secuencia correcta! Reto superado.', 'Correct sequence! Challenge complete.', 'is-success');
+          }
+        } else {
+          tile.classList.add('is-wrong');
+          timers.push(
+            window.setTimeout(function () {
+              tile.classList.remove('is-wrong');
+            }, 450)
+          );
+          step = 0;
+          updateDemoStatus(root, 'Secuencia incorrecta. Inténtalo de nuevo.', 'Wrong sequence. Try again.', 'is-error');
+        }
+      });
+    });
+
+    if (action) {
+      action.addEventListener('click', function () {
+        if (!playing) playSequence();
+      });
+    }
+    if (reset) reset.addEventListener('click', resetMemory);
+
+    resetMemory();
+  }
+
+  function initTapsDemo(root) {
+    var button = root.querySelector('[data-tap-button]');
+    var bar = root.querySelector('[data-demo-bar]');
+    var reset = root.querySelector('[data-demo-reset]');
+    var counter = root.querySelector('[data-demo-counter]');
+    var goal = 12;
+    var progress = 0;
+    var completed = false;
+    var decayTimer = null;
+
+    function render() {
+      if (bar) bar.style.setProperty('--progress', String(progress));
+      if (counter) counter.textContent = Math.round(progress * goal) + '/' + goal;
+    }
+
+    function stopDecay() {
+      if (decayTimer) {
+        window.clearInterval(decayTimer);
+        decayTimer = null;
+      }
+    }
+
+    function startDecay() {
+      if (decayTimer) return;
+      decayTimer = window.setInterval(function () {
+        if (completed || progress <= 0) {
+          stopDecay();
+          return;
+        }
+        progress = Math.max(0, progress - 0.025);
+        render();
+      }, 120);
+    }
+
+    function resetTaps() {
+      stopDecay();
+      completed = false;
+      progress = 0;
+      render();
+      if (button) button.disabled = false;
+      if (reset) reset.hidden = true;
+      updateDemoStatus(root, 'Toca rápido hasta llenar la barra', 'Tap fast to fill the bar', null);
+    }
+
+    if (button) {
+      button.addEventListener('click', function () {
+        if (completed) return;
+        progress = Math.min(1, progress + 1 / goal);
+        render();
+        if (progress >= 1) {
+          completed = true;
+          stopDecay();
+          button.disabled = true;
+          if (reset) reset.hidden = false;
+          updateDemoStatus(root, '¡Reto superado!', 'Challenge complete!', 'is-success');
+        } else {
+          startDecay();
+        }
+      });
+    }
+
+    if (reset) reset.addEventListener('click', resetTaps);
+    resetTaps();
+  }
+
+  function initHoldDemo(root) {
+    var button = root.querySelector('[data-hold-button]');
+    var ring = root.querySelector('[data-hold-ring]');
+    var time = root.querySelector('[data-hold-time]');
+    var reset = root.querySelector('[data-demo-reset]');
+    var DURATION = 3000;
+    var startTime = null;
+    var raf = null;
+    var holding = false;
+    var completed = false;
+
+    function setProgress(value) {
+      if (ring) ring.style.strokeDashoffset = String(409 * (1 - value));
+      if (time) time.textContent = String(Math.max(0, Math.ceil((1 - value) * 3)));
+    }
+
+    function tick(now) {
+      if (!holding) return;
+      if (startTime === null) startTime = now;
+      var progress = Math.min(1, (now - startTime) / DURATION);
+      setProgress(progress);
+      if (progress >= 1) {
+        completed = true;
+        holding = false;
+        raf = null;
+        if (reset) reset.hidden = false;
+        updateDemoStatus(root, '¡Reto superado!', 'Challenge complete!', 'is-success');
+        return;
+      }
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function begin(event) {
+      if (completed || holding) return;
+      if (event && event.type === 'keydown') {
+        if (event.repeat) return;
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        event.preventDefault();
+      }
+      holding = true;
+      startTime = null;
+      updateDemoStatus(root, 'No sueltes…', 'Don’t let go…', null);
+      raf = window.requestAnimationFrame(tick);
+    }
+
+    function cancel(event) {
+      if (!holding || completed) return;
+      if (event && event.type === 'keyup' && event.key !== ' ' && event.key !== 'Enter') return;
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = null;
+      }
+      holding = false;
+      setProgress(0);
+      updateDemoStatus(root, '¡No sueltes! Vuelve a intentarlo.', 'Don’t let go! Try again.', 'is-error');
+    }
+
+    function resetHold() {
+      completed = false;
+      holding = false;
+      startTime = null;
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = null;
+      }
+      setProgress(0);
+      if (reset) reset.hidden = true;
+      updateDemoStatus(root, 'Mantén pulsado 3 segundos', 'Hold for 3 seconds', null);
+    }
+
+    if (button) {
+      button.addEventListener('pointerdown', function (event) {
+        try {
+          button.setPointerCapture(event.pointerId);
+        } catch (error) {
+          /* Ignore capture failures. */
+        }
+        begin(event);
+      });
+      button.addEventListener('pointerup', cancel);
+      button.addEventListener('pointercancel', cancel);
+      button.addEventListener('lostpointercapture', function () {
+        if (holding) cancel();
+      });
+      button.addEventListener('keydown', begin);
+      button.addEventListener('keyup', cancel);
+      button.addEventListener('contextmenu', function (event) {
+        event.preventDefault();
+      });
+    }
+
+    if (reset) reset.addEventListener('click', resetHold);
+    resetHold();
+  }
+
+  function initInteractiveDemos() {
+    var demos = document.querySelectorAll('[data-demo]');
+    for (var i = 0; i < demos.length; i += 1) {
+      var root = demos[i];
+      var kind = root.getAttribute('data-demo');
+      if (kind === 'math') initMathDemo(root);
+      else if (kind === 'shake') initShakeDemo(root);
+      else if (kind === 'memory') initMemoryDemo(root);
+      else if (kind === 'taps') initTapsDemo(root);
+      else if (kind === 'hold') initHoldDemo(root);
     }
   }
 
@@ -585,6 +1183,9 @@
     initDashRing();
     initBackToTop();
     initCopyEmail();
+    initMobileCTA();
+    initSupportFaq();
+    initInteractiveDemos();
   }
 
   if (document.readyState === 'loading') {

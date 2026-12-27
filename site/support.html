@@ -30,6 +30,9 @@
     <meta name="twitter:image" content="https://eliasdelcastillo04.github.io/despertate/assets/og-image.png">
     <title>Soporte — Alarma Retos</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -50,8 +53,8 @@
           <a href="support.html" aria-current="page" data-es="Soporte" data-en="Support">Soporte</a>
         </nav>
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
-          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
-          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-set-lang="es" aria-pressed="true" aria-label="Cambiar a español" lang="es">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Switch to English" lang="en">EN</button>
         </div>
       </div>
     </header>
@@ -82,11 +85,23 @@
             <div class="btn-row" style="margin-top: 0;">
               <a class="btn btn-primary" href="mailto:eliasdc100@gmail.com?subject=Soporte%20Alarma%20Retos">Escribir a soporte</a>
               <a class="btn btn-ghost" href="https://github.com/eliasdelcastillo04/despertate/issues" rel="noopener">Reportar en GitHub</a>
-              <button class="btn btn-ghost copy-email-btn" type="button" data-copy-email="eliasdc100@gmail.com"><span data-es="Copiar email" data-en="Copy email">Copiar email</span></button>
+              <button class="btn btn-ghost copy-email-btn" type="button" data-copy-email="eliasdc100@gmail.com"><span role="status" aria-live="polite" data-es="Copiar email" data-en="Copy email">Copiar email</span></button>
             </div>
           </div>
 
-          <div class="faq-group" style="margin-top: 44px;">
+          <div class="faq-tools" data-support-tools>
+            <input class="faq-search" type="search" data-faq-search placeholder="Buscar en la ayuda…" aria-label="Buscar preguntas frecuentes" autocomplete="off">
+            <div class="faq-chips" role="group" aria-label="Filtrar por categoría">
+              <button class="faq-chip" type="button" data-faq-chip="all" aria-pressed="true">Todas</button>
+              <button class="faq-chip" type="button" data-faq-chip="start" aria-pressed="false">Primeros pasos</button>
+              <button class="faq-chip" type="button" data-faq-chip="alarms" aria-pressed="false">Alarmas y sonido</button>
+              <button class="faq-chip" type="button" data-faq-chip="challenges" aria-pressed="false">Retos</button>
+              <button class="faq-chip" type="button" data-faq-chip="data" aria-pressed="false">Datos</button>
+              <button class="faq-chip" type="button" data-faq-chip="trouble" aria-pressed="false">Problemas</button>
+            </div>
+          </div>
+
+          <div class="faq-group" data-faq-category="start" style="margin-top: 44px;">
             <h2>Primeros pasos</h2>
             <div class="faq">
               <details class="faq-item">
@@ -104,7 +119,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="alarms">
             <h2>Alarmas y sonido</h2>
             <div class="faq">
               <details class="faq-item">
@@ -144,7 +159,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="challenges">
             <h2>Retos y salida de emergencia</h2>
             <div class="faq">
               <details class="faq-item">
@@ -181,7 +196,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="data">
             <h2>Datos, privacidad y diagnóstico</h2>
             <div class="faq">
               <details class="faq-item">
@@ -199,7 +214,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="trouble">
             <h2>Resolver problemas</h2>
             <div class="faq">
               <details class="faq-item">
@@ -216,6 +231,7 @@
               </details>
             </div>
           </div>
+          <p class="faq-empty" data-faq-empty hidden data-es="No encontramos preguntas con esa búsqueda. Prueba con otra palabra o escríbenos." data-en="No questions match your search. Try another word or email us.">No encontramos preguntas con esa búsqueda. Prueba con otra palabra o escríbenos.</p>
         </div>
 
         <!-- ENGLISH -->
@@ -229,11 +245,23 @@
             <div class="btn-row" style="margin-top: 0;">
               <a class="btn btn-primary" href="mailto:eliasdc100@gmail.com?subject=Alarma%20Retos%20support">Email support</a>
               <a class="btn btn-ghost" href="https://github.com/eliasdelcastillo04/despertate/issues" rel="noopener">Report on GitHub</a>
-              <button class="btn btn-ghost copy-email-btn" type="button" data-copy-email="eliasdc100@gmail.com"><span data-es="Copiar email" data-en="Copy email">Copiar email</span></button>
+              <button class="btn btn-ghost copy-email-btn" type="button" data-copy-email="eliasdc100@gmail.com"><span role="status" aria-live="polite" data-es="Copiar email" data-en="Copy email">Copiar email</span></button>
             </div>
           </div>
 
-          <div class="faq-group" style="margin-top: 44px;">
+          <div class="faq-tools" data-support-tools>
+            <input class="faq-search" type="search" data-faq-search placeholder="Search help…" aria-label="Search frequently asked questions" autocomplete="off">
+            <div class="faq-chips" role="group" aria-label="Filter by category">
+              <button class="faq-chip" type="button" data-faq-chip="all" aria-pressed="true">All</button>
+              <button class="faq-chip" type="button" data-faq-chip="start" aria-pressed="false">Getting started</button>
+              <button class="faq-chip" type="button" data-faq-chip="alarms" aria-pressed="false">Alarms &amp; sound</button>
+              <button class="faq-chip" type="button" data-faq-chip="challenges" aria-pressed="false">Challenges</button>
+              <button class="faq-chip" type="button" data-faq-chip="data" aria-pressed="false">Data</button>
+              <button class="faq-chip" type="button" data-faq-chip="trouble" aria-pressed="false">Troubleshooting</button>
+            </div>
+          </div>
+
+          <div class="faq-group" data-faq-category="start" style="margin-top: 44px;">
             <h2>Getting started</h2>
             <div class="faq">
               <details class="faq-item">
@@ -251,7 +279,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="alarms">
             <h2>Alarms and sound</h2>
             <div class="faq">
               <details class="faq-item">
@@ -291,7 +319,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="challenges">
             <h2>Challenges and emergency exit</h2>
             <div class="faq">
               <details class="faq-item">
@@ -328,7 +356,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="data">
             <h2>Data, privacy and diagnostics</h2>
             <div class="faq">
               <details class="faq-item">
@@ -346,7 +374,7 @@
             </div>
           </div>
 
-          <div class="faq-group">
+          <div class="faq-group" data-faq-category="trouble">
             <h2>Troubleshooting</h2>
             <div class="faq">
               <details class="faq-item">
@@ -363,6 +391,7 @@
               </details>
             </div>
           </div>
+          <p class="faq-empty" data-faq-empty hidden data-es="No encontramos preguntas con esa búsqueda. Prueba con otra palabra o escríbenos." data-en="No questions match your search. Try another word or email us.">No questions match your search. Try another word or email us.</p>
         </div>
       </div>
     </main>

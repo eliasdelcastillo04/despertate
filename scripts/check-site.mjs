@@ -43,14 +43,18 @@ function findHashed(dir, prefix, ext) {
 const cssFile = findHashed('.', 'styles', '.css');
 const jsFile = findHashed('.', 'app', '.js');
 const faviconFile = path.join('assets', findHashed('assets', 'favicon', '.svg') || '');
+const appleTouchFile = path.join('assets', findHashed('assets', 'apple-touch-icon', '.png') || '');
+const faviconIcoFile = findHashed('.', 'favicon', '.ico') || '';
 const ogFile = path.join('assets', findHashed('assets', 'og-image', '.png') || '');
 
 check(!!cssFile, 'fingerprinted stylesheet exists', cssFile || 'missing');
 check(!!jsFile, 'fingerprinted script exists', jsFile || 'missing');
 check(fs.existsSync(path.join(OUT, faviconFile)), 'fingerprinted favicon exists', faviconFile);
+check(fs.existsSync(path.join(OUT, appleTouchFile)), 'fingerprinted apple-touch-icon exists', appleTouchFile);
+check(fs.existsSync(path.join(OUT, faviconIcoFile)), 'fingerprinted favicon.ico exists', faviconIcoFile);
 check(fs.existsSync(path.join(OUT, ogFile)), 'fingerprinted OG image exists', ogFile);
 
-for (const extra of ['404.html', 'robots.txt', 'sitemap.xml']) {
+for (const extra of ['404.html', 'robots.txt', 'sitemap.xml', 'manifest.webmanifest']) {
   check(fs.existsSync(path.join(OUT, extra)), `extra file exists: ${extra}`);
 }
 
@@ -62,7 +66,11 @@ for (const page of PAGES) {
   check(html.includes(cssFile), `${page} references fingerprinted CSS`);
   check(html.includes(jsFile), `${page} references fingerprinted JS`);
   check(html.includes(faviconFile.split(path.sep).join('/')), `${page} references fingerprinted favicon`);
+  check(html.includes(appleTouchFile.split(path.sep).join('/')), `${page} references fingerprinted apple-touch-icon`);
+  check(html.includes(faviconIcoFile), `${page} references fingerprinted favicon.ico`);
+  check(html.includes('manifest.webmanifest'), `${page} references manifest`);
   check(html.includes(ogFile.split(path.sep).join('/')), `${page} references fingerprinted OG image`);
+  check(html.includes('data-set-lang') && html.includes('aria-label="Cambiar a español"'), `${page} language buttons have accessible labels`);
   check(!/(href|src)="(styles\.css|app\.js)"/.test(html), `${page} has no un-fingerprinted refs`);
   check(html.includes('<link rel="canonical"'), `${page} has canonical link`);
   check(html.includes('property="og:image"'), `${page} has og:image`);
@@ -99,6 +107,18 @@ check(indexHtmlOut.includes('application/ld+json'), 'index has JSON-LD structure
 check(indexHtmlOut.includes('data-tabs-toggle'), 'index has autoplay pause/resume control');
 const supportHtmlOut = fs.readFileSync(path.join(OUT, 'support.html'), 'utf8');
 check((supportHtmlOut.match(/data-copy-email=/g) || []).length === 2, 'support has copy-email buttons (es/en)');
+check(supportHtmlOut.includes('data-support-tools'), 'support has FAQ search tools');
+check((supportHtmlOut.match(/data-faq-category=/g) || []).length === 10, 'support FAQ groups are categorized (es/en)');
+
+for (const page of ['privacy.html', 'terms.html']) {
+  const html = fs.readFileSync(path.join(OUT, page), 'utf8');
+  check((html.match(/class="toc"/g) || []).length === 2, `${page} has table of contents (es/en)`);
+}
+
+const manifest = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.webmanifest'), 'utf8'));
+const manifestIcon = manifest.icons && manifest.icons[0] && manifest.icons[0].src;
+check(!!manifestIcon && fs.existsSync(path.join(OUT, manifestIcon)), 'manifest icon exists', manifestIcon);
+check(manifestIcon === appleTouchFile.split(path.sep).join('/'), 'manifest points to fingerprinted apple-touch-icon');
 
 /* ------------------------------------------------------------------ */
 /* 2. Browser checks (headless Chrome over CDP)                        */
@@ -145,6 +165,8 @@ async function runBrowserChecks() {
     '.png': 'image/png',
     '.txt': 'text/plain; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8',
+    '.ico': 'image/x-icon',
+    '.webmanifest': 'application/manifest+json; charset=utf-8',
   };
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -356,13 +378,72 @@ async function runBrowserChecks() {
       // Language toggle + scrollspy
       const langState = await tab.evalJS(`(() => {
         document.querySelector('[data-set-lang="en"]').click();
-        const en = { lang: document.documentElement.lang, title: document.title, toggleLabel: document.querySelector('[data-tabs-toggle] span').textContent };
+        const en = { lang: document.documentElement.lang, title: document.title, search: window.location.search, toggleLabel: document.querySelector('[data-tabs-toggle] span').textContent };
         document.querySelector('[data-set-lang="es"]').click();
-        const es = { lang: document.documentElement.lang };
+        const es = { lang: document.documentElement.lang, search: window.location.search };
         return { en, es };
       })()`);
       check(langState.en.lang === 'en' && /Wake up/.test(langState.en.title), 'language switch updates document', JSON.stringify(langState.en));
-      check(langState.es.lang === 'es', 'language switch back to Spanish');
+      check(/lang=en/.test(langState.en.search), 'language switch reflects ?lang=en in URL', langState.en.search);
+      check(langState.es.lang === 'es' && !/lang=/.test(langState.es.search), 'language switch back to Spanish removes lang param', JSON.stringify(langState.es));
+
+      // Interactive demos
+      const demoState = await tab.evalJS(`(async () => {
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const results = {};
+
+        // Math: wrong then correct, then reset
+        const math = document.querySelector('[data-demo="math"]');
+        math.querySelector('.demo-math-opt[data-answer="72"]').click();
+        const mathWrong = { status: math.querySelector('[data-demo-status]').textContent, cls: math.querySelector('[data-demo-status]').className };
+        math.querySelector('.demo-math-opt[data-correct="true"]').click();
+        const mathRight = { status: math.querySelector('[data-demo-status]').textContent, resetHidden: math.querySelector('[data-demo-reset]').hidden };
+        results.math = { mathWrong, mathRight };
+        math.querySelector('[data-demo-reset]').click();
+        results.mathAfterReset = { status: math.querySelector('[data-demo-status]').textContent, resetHidden: math.querySelector('[data-demo-reset]').hidden };
+
+        // Shake: click simulate 5 times
+        const shake = document.querySelector('[data-demo="shake"]');
+        for (let i = 0; i < 5; i += 1) shake.querySelector('[data-demo-action]').click();
+        results.shake = { status: shake.querySelector('[data-demo-status]').textContent, resetHidden: shake.querySelector('[data-demo-reset]').hidden, progress: shake.querySelector('[data-demo-bar]').style.getPropertyValue('--progress') };
+
+        // Taps: 12 clicks completes
+        const taps = document.querySelector('[data-demo="taps"]');
+        const tapBtn = taps.querySelector('[data-tap-button]');
+        for (let i = 0; i < 12; i += 1) tapBtn.click();
+        results.taps = { status: taps.querySelector('[data-demo-status]').textContent, counter: taps.querySelector('[data-demo-counter]').textContent, disabled: tapBtn.disabled };
+
+        // Memory: play sequence then repeat 0,2,1,3
+        const memory = document.querySelector('[data-demo="memory"]');
+        memory.querySelector('[data-demo-action]').click();
+        await wait(2750);
+        [0, 2, 1, 3].forEach((index) => memory.querySelectorAll('.mem-tile')[index].click());
+        results.memory = { status: memory.querySelector('[data-demo-status]').textContent, resetHidden: memory.querySelector('[data-demo-reset]').hidden };
+
+        // Hold: pointer down for 3.2s
+        const hold = document.querySelector('[data-demo="hold"]');
+        const holdBtn = hold.querySelector('[data-hold-button]');
+        holdBtn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1 }));
+        await wait(3300);
+        holdBtn.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1 }));
+        results.hold = { status: hold.querySelector('[data-demo-status]').textContent, resetHidden: hold.querySelector('[data-demo-reset]').hidden, time: hold.querySelector('[data-hold-time]').textContent };
+
+        // Hold early release resets
+        hold.querySelector('[data-demo-reset]').click();
+        holdBtn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 2 }));
+        await wait(400);
+        holdBtn.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 2 }));
+        results.holdEarly = { status: hold.querySelector('[data-demo-status]').textContent, time: hold.querySelector('[data-hold-time]').textContent };
+        return results;
+      })()`);
+      check(/Casi/.test(demoState.math.mathWrong.status) && /is-error/.test(demoState.math.mathWrong.cls), 'math demo gives feedback on wrong answer', JSON.stringify(demoState.math.mathWrong));
+      check(/Correcto/.test(demoState.math.mathRight.status) && demoState.math.mathRight.resetHidden === false, 'math demo completes on correct answer', JSON.stringify(demoState.math.mathRight));
+      check(/respuesta correcta/.test(demoState.mathAfterReset.status) && demoState.mathAfterReset.resetHidden === true, 'math demo reset works', JSON.stringify(demoState.mathAfterReset));
+      check(/superado/.test(demoState.shake.status) && demoState.shake.resetHidden === false && parseFloat(demoState.shake.progress) === 1, 'shake demo completes after simulate clicks', JSON.stringify(demoState.shake));
+      check(/superado/.test(demoState.taps.status) && demoState.taps.counter === '12/12' && demoState.taps.disabled === true, 'rapid taps demo completes after 12 taps', JSON.stringify(demoState.taps));
+      check(/correcta/.test(demoState.memory.status) && demoState.memory.resetHidden === false, 'memory demo accepts correct sequence', JSON.stringify(demoState.memory));
+      check(/superado/.test(demoState.hold.status) && demoState.hold.resetHidden === false && demoState.hold.time === '0', 'hold demo completes after holding 3 seconds', JSON.stringify(demoState.hold));
+      check(/No sueltes/.test(demoState.holdEarly.status) && demoState.holdEarly.time === '3', 'hold demo resets if released early', JSON.stringify(demoState.holdEarly));
 
       // Back-to-top click scrolls to top
       await tab.evalJS(`document.querySelector('[data-back-to-top]').click()`);
@@ -371,6 +452,50 @@ async function runBrowserChecks() {
       check(scrollY < 60, 'back-to-top scrolls to the top', `scrollY=${scrollY}`);
       check(tab.errors.length === 0, 'landing has no console/runtime errors', tab.errors.join('; '));
       await tab.close();
+    }
+
+    // Mobile sticky CTA + support FAQ tools
+    {
+      const mob = await openPage(baseUrl + 'index.html?lang=es', { width: 390, height: 844, mobile: true });
+      const total = await mob.evalJS('document.documentElement.scrollHeight');
+      await mob.evalJS(`window.scrollTo(0, Math.round(${total} * 0.35))`);
+      await sleep(500);
+      const cta = await mob.evalJS(`({
+        visible: document.querySelector('[data-mobile-cta]').classList.contains('is-visible'),
+        text: document.querySelector('[data-mobile-cta] strong').textContent
+      })`);
+      check(cta.visible === true, 'mobile sticky CTA appears after scroll', JSON.stringify(cta));
+      await mob.evalJS(`document.querySelector('[data-mobile-cta-close]').click()`);
+      await sleep(200);
+      const ctaClosed = await mob.evalJS(`document.querySelector('[data-mobile-cta]').classList.contains('is-visible')`);
+      check(ctaClosed === false, 'mobile sticky CTA can be dismissed');
+      await mob.close();
+
+      const sup = await openPage(baseUrl + 'support.html?lang=es', { width: 1440, height: 900, mobile: false });
+      const faq = await sup.evalJS(`(() => {
+        const scope = document.querySelector('.legal-body[data-lang="es"]');
+        const search = scope.querySelector('[data-faq-search]');
+        search.value = 'alarmkit';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        const visibleGroups = Array.from(scope.querySelectorAll('.faq-group')).filter((g) => !g.hidden).length;
+        const visibleItems = Array.from(scope.querySelectorAll('details.faq-item')).filter((d) => !d.hidden).length;
+        search.value = 'zzzz-no-existe-zzzz';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        const emptyShown = !scope.querySelector('[data-faq-empty]').hidden;
+        search.value = '';
+        search.dispatchEvent(new Event('input', { bubbles: true }));
+        const chip = scope.querySelector('[data-faq-chip="challenges"]');
+        chip.click();
+        const challengeGroups = Array.from(scope.querySelectorAll('.faq-group')).filter((g) => !g.hidden).map((g) => g.getAttribute('data-faq-category'));
+        scope.querySelector('[data-faq-chip="all"]').click();
+        const allGroups = Array.from(scope.querySelectorAll('.faq-group')).filter((g) => !g.hidden).length;
+        return { visibleGroups, visibleItems, emptyShown, challengeGroups, allGroups };
+      })()`);
+      check(faq.visibleGroups > 0 && faq.visibleItems > 0 && faq.visibleItems < 36, 'support FAQ search filters questions', JSON.stringify(faq));
+      check(faq.emptyShown === true, 'support FAQ shows empty state when nothing matches');
+      check(faq.challengeGroups.length === 1 && faq.challengeGroups[0] === 'challenges', 'support FAQ category chip filters groups', JSON.stringify(faq.challengeGroups));
+      check(faq.allGroups === 5, 'support FAQ all chip restores every group', String(faq.allGroups));
+      await sup.close();
     }
 
     // Reduced motion

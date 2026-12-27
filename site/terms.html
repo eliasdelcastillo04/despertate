@@ -30,6 +30,9 @@
     <meta name="twitter:image" content="https://eliasdelcastillo04.github.io/despertate/assets/og-image.png">
     <title>Términos de Uso — Alarma Retos</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -50,8 +53,8 @@
           <a href="support.html" data-es="Soporte" data-en="Support">Soporte</a>
         </nav>
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
-          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
-          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-set-lang="es" aria-pressed="true" aria-label="Cambiar a español" lang="es">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Switch to English" lang="en">EN</button>
         </div>
       </div>
     </header>
@@ -79,24 +82,43 @@
       <div class="wrap legal-layout" data-reveal>
         <!-- ESPAÑOL -->
         <article class="legal-body" data-lang="es" lang="es">
-          <section>
+          <nav class="toc" aria-label="Contenido">
+            <h2>Contenido</h2>
+            <ol>
+              <li><a href="#es-sec-1">1. Aceptación y Apple</a></li>
+              <li><a href="#es-sec-2">2. Licencia de uso</a></li>
+              <li><a href="#es-sec-3">3. Descripción del servicio</a></li>
+              <li><a href="#es-sec-4">4. Alarmas, retos y limitaciones</a></li>
+              <li><a href="#es-sec-5">5. Uso aceptable</a></li>
+              <li><a href="#es-sec-6">6. Compras y funciones futuras</a></li>
+              <li><a href="#es-sec-7">7. Propiedad intelectual</a></li>
+              <li><a href="#es-sec-8">8. Privacidad</a></li>
+              <li><a href="#es-sec-9">9. Descargo de garantías</a></li>
+              <li><a href="#es-sec-10">10. Limitación de responsabilidad</a></li>
+              <li><a href="#es-sec-11">11. Terminación</a></li>
+              <li><a href="#es-sec-12">12. Cambios a los Términos</a></li>
+              <li><a href="#es-sec-13">13. Ley aplicable y contacto</a></li>
+            </ol>
+          </nav>
+
+          <section id="es-sec-1">
             <h2>1. Aceptación y relación con Apple</h2>
             <p>Estos Términos de Uso (&ldquo;Términos&rdquo;) regulan el uso de la app <strong>Alarma Retos</strong> para iPhone (&ldquo;la App&rdquo;). Al descargar, instalar o usar la App aceptas estos Términos. Si no estás de acuerdo, no uses la App.</p>
             <p>La App se distribuye a través de la App Store de Apple. El <strong>Contrato de Licencia de Usuario Final estándar de Apple para aplicaciones</strong> (Licensed Application End User License Agreement) también se aplica. Si existe conflicto entre estos Términos y las condiciones de Apple para la App Store, prevalecerán las de Apple en lo relativo a la distribución y uso a través de la App Store. Apple no es el proveedor de la App, no asume responsabilidad por ella ni por su soporte o mantenimiento, y es beneficiario tercero con derecho a hacer cumplir estos Términos.</p>
           </section>
 
-          <section>
+          <section id="es-sec-2">
             <h2>2. Licencia de uso</h2>
             <p>Te concedemos una licencia personal, limitada, no exclusiva, no transferible y revocable para usar la App en dispositivos Apple de tu propiedad o control, conforme a las reglas de uso de la App Store. No adquieres la propiedad de la App ni de su código. No puedes copiar, modificar, descompilar, hacer ingeniería inversa, redistribuir ni crear obras derivadas salvo en la medida en que la ley aplicable lo permita expresamente.</p>
           </section>
 
-          <section>
+          <section id="es-sec-3">
             <h2>3. Descripción del servicio</h2>
             <p>Alarma Retos es una alarma para iPhone que, al sonar, requiere superar un reto interactivo (cálculo mental, agitar el iPhone, secuencia de memoria, toques rápidos o mantener presionado) para detenerla, salvo que uses la salida de emergencia o la posposición configurada. La App usa AlarmKit de iOS 26 para la programación y el audio de las alarmas, y Live Activities para mostrar el estado en la pantalla bloqueada y en la Dynamic Island.</p>
             <p>La App se ofrece para iPhone con iOS 26 o superior. Las funciones pueden variar según la versión de iOS, el modelo del dispositivo, los permisos concedidos y los ajustes del sistema.</p>
           </section>
 
-          <section>
+          <section id="es-sec-4">
             <h2>4. Alarmas, retos y limitaciones</h2>
             <ul>
               <li><strong>La App no es un dispositivo médico</strong> ni sustituye una alarma certificada o un sistema de seguridad. No debe usarse para dependencias críticas de seguridad, salud o emergencias.</li>
@@ -107,47 +129,47 @@
             </ul>
           </section>
 
-          <section>
+          <section id="es-sec-5">
             <h2>5. Uso aceptable</h2>
             <p>Te comprometes a usar la App solo para fines personales y lícitos y a no intentar eludir los retos, interferir con su funcionamiento, vulnerar su seguridad, sobrecargar los servicios de Apple asociados ni utilizarla de forma que cause daño a ti o a terceros. Eres responsable de mantener la confidencialidad del código de salida de emergencia de cada sesión.</p>
           </section>
 
-          <section>
+          <section id="es-sec-6">
             <h2>6. Compras y funciones futuras</h2>
             <p>La versión publicada en la App Store se ofrece en las condiciones indicadas en su ficha. Cualquier compra o suscripción futura se gestionará íntegramente a través de la App Store de Apple y se regirá por las condiciones de Apple; los reembolsos se solicitan a Apple. Podemos añadir, modificar o retirar funciones, siempre respetando los derechos que la ley te reconozca.</p>
           </section>
 
-          <section>
+          <section id="es-sec-7">
             <h2>7. Propiedad intelectual</h2>
             <p>La App, su diseño, textos, gráficos, sonidos y código son propiedad de Elias Del Castillo o se usan con licencia, y están protegidos por las leyes de propiedad intelectual. Apple, iPhone, iOS, App Store, AlarmKit y Live Activities son marcas comerciales de Apple Inc. Este sitio y la App no están patrocinados ni respaldados por Apple más allá de la distribución en la App Store.</p>
           </section>
 
-          <section>
+          <section id="es-sec-8">
             <h2>8. Privacidad</h2>
             <p>El uso de la App se rige también por nuestra <a href="privacy.html">Política de Privacidad</a>, que explica que no recopilamos datos personales y que la información se guarda solo en tu dispositivo.</p>
           </section>
 
-          <section>
+          <section id="es-sec-9">
             <h2>9. Descargo de garantías</h2>
             <p>En la medida máxima permitida por la ley aplicable, la App y este sitio se proporcionan &ldquo;tal cual&rdquo; y &ldquo;según disponibilidad&rdquo;, sin garantías de ningún tipo, expresas o implícitas, incluidas garantías de comerciabilidad, idoneidad para un fin particular, exactitud o no infracción. No garantizamos que la App esté libre de errores, que funcione de forma ininterrumpida o que siempre logre despertarte a la hora prevista. Nada en estos Términos excluye garantías o derechos que no puedan excluirse legalmente, en particular los derechos de los consumidores.</p>
           </section>
 
-          <section>
+          <section id="es-sec-10">
             <h2>10. Limitación de responsabilidad</h2>
             <p>En la medida máxima permitida por la ley aplicable, el desarrollador no será responsable de daños indirectos, incidentales, especiales, consecuenciales o punitivos, ni de la pérdida de datos, beneficios, oportunidades o sueño, derivados del uso o de la imposibilidad de usar la App, incluida cualquier alarma no escuchada. Nada en esta sección limita la responsabilidad que no pueda limitarse según la ley aplicable, ni afecta tus derechos como consumidor frente a Apple o frente al desarrollador.</p>
           </section>
 
-          <section>
+          <section id="es-sec-11">
             <h2>11. Terminación</h2>
             <p>Puedes dejar de usar la App en cualquier momento desinstalándola. Podemos suspender o retirar la App de la App Store por motivos técnicos, legales o comerciales. Las secciones de propiedad intelectual, descargo de garantías, limitación de responsabilidad y ley aplicable sobreviven a la terminación.</p>
           </section>
 
-          <section>
+          <section id="es-sec-12">
             <h2>12. Cambios a los Términos</h2>
             <p>Podemos actualizar estos Términos publicando la nueva versión en esta página y modificando la fecha de &ldquo;Última actualización&rdquo;. Los cambios materiales se comunicarán en la ficha de la App en la App Store o al abrir la App. El uso continuado después de la actualización implica la aceptación de los nuevos Términos.</p>
           </section>
 
-          <section>
+          <section id="es-sec-13">
             <h2>13. Ley aplicable y contacto</h2>
             <p>Estos Términos se rigen por las leyes del país de residencia del desarrollador, sin perjuicio de las normas imperativas de protección al consumidor de tu país de residencia. Si tienes alguna reclamación, intentaremos resolverla primero de forma amistosa. Escríbenos a <a class="inline-email" href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a>.</p>
           </section>
@@ -155,24 +177,43 @@
 
         <!-- ENGLISH -->
         <article class="legal-body" data-lang="en" lang="en" hidden>
-          <section>
+          <nav class="toc" aria-label="Contents">
+            <h2>Contents</h2>
+            <ol>
+              <li><a href="#en-sec-1">1. Acceptance and Apple</a></li>
+              <li><a href="#en-sec-2">2. License to use</a></li>
+              <li><a href="#en-sec-3">3. Service description</a></li>
+              <li><a href="#en-sec-4">4. Alarms, challenges and limitations</a></li>
+              <li><a href="#en-sec-5">5. Acceptable use</a></li>
+              <li><a href="#en-sec-6">6. Purchases and future features</a></li>
+              <li><a href="#en-sec-7">7. Intellectual property</a></li>
+              <li><a href="#en-sec-8">8. Privacy</a></li>
+              <li><a href="#en-sec-9">9. Disclaimer of warranties</a></li>
+              <li><a href="#en-sec-10">10. Limitation of liability</a></li>
+              <li><a href="#en-sec-11">11. Termination</a></li>
+              <li><a href="#en-sec-12">12. Changes to these Terms</a></li>
+              <li><a href="#en-sec-13">13. Governing law and contact</a></li>
+            </ol>
+          </nav>
+
+          <section id="en-sec-1">
             <h2>1. Acceptance and relationship with Apple</h2>
             <p>These Terms of Use (&ldquo;Terms&rdquo;) govern the use of the <strong>Alarma Retos</strong> iPhone app (&ldquo;the App&rdquo;). By downloading, installing or using the App you accept these Terms. If you do not agree, do not use the App.</p>
             <p>The App is distributed through Apple&rsquo;s App Store. <strong>Apple&rsquo;s standard End User License Agreement for Licensed Applications</strong> also applies. If there is a conflict between these Terms and Apple&rsquo;s App Store terms, Apple&rsquo;s terms prevail regarding distribution and use through the App Store. Apple is not the provider of the App, assumes no responsibility for it or for its support or maintenance, and is a third-party beneficiary entitled to enforce these Terms.</p>
           </section>
 
-          <section>
+          <section id="en-sec-2">
             <h2>2. License to use</h2>
             <p>We grant you a personal, limited, non-exclusive, non-transferable and revocable license to use the App on Apple devices that you own or control, in accordance with the App Store usage rules. You do not acquire ownership of the App or its code. You may not copy, modify, decompile, reverse engineer, redistribute or create derivative works except to the extent expressly permitted by applicable law.</p>
           </section>
 
-          <section>
+          <section id="en-sec-3">
             <h2>3. Service description</h2>
             <p>Alarma Retos is an iPhone alarm that, when ringing, requires you to beat an interactive challenge (mental math, shake iPhone, memory sequence, rapid taps or hold countdown) to stop it, unless you use the emergency exit or the configured snooze. The App uses iOS 26 AlarmKit for alarm scheduling and audio, and Live Activities to show status on the Lock Screen and Dynamic Island.</p>
             <p>The App is offered for iPhone with iOS 26 or later. Features may vary by iOS version, device model, permissions granted and system settings.</p>
           </section>
 
-          <section>
+          <section id="en-sec-4">
             <h2>4. Alarms, challenges and limitations</h2>
             <ul>
               <li><strong>The App is not a medical device</strong> and does not replace a certified alarm clock or safety system. It must not be used for critical safety, health or emergency dependencies.</li>
@@ -183,47 +224,47 @@
             </ul>
           </section>
 
-          <section>
+          <section id="en-sec-5">
             <h2>5. Acceptable use</h2>
             <p>You agree to use the App only for personal, lawful purposes and not to attempt to bypass challenges, interfere with its operation, compromise its security, overload associated Apple services or use it in a way that harms you or others. You are responsible for keeping each session&rsquo;s emergency exit code confidential.</p>
           </section>
 
-          <section>
+          <section id="en-sec-6">
             <h2>6. Purchases and future features</h2>
             <p>The version published on the App Store is offered under the conditions shown on its product page. Any future purchase or subscription will be handled entirely through Apple&rsquo;s App Store and governed by Apple&rsquo;s terms; refunds are requested from Apple. We may add, change or remove features, always respecting your statutory rights.</p>
           </section>
 
-          <section>
+          <section id="en-sec-7">
             <h2>7. Intellectual property</h2>
             <p>The App, its design, texts, graphics, sounds and code are owned by Elias Del Castillo or used under license and are protected by intellectual property laws. Apple, iPhone, iOS, App Store, AlarmKit and Live Activities are trademarks of Apple Inc. This site and the App are not sponsored or endorsed by Apple beyond distribution on the App Store.</p>
           </section>
 
-          <section>
+          <section id="en-sec-8">
             <h2>8. Privacy</h2>
             <p>Use of the App is also governed by our <a href="privacy.html">Privacy Policy</a>, which explains that we do not collect personal data and that information is stored only on your device.</p>
           </section>
 
-          <section>
+          <section id="en-sec-9">
             <h2>9. Disclaimer of warranties</h2>
             <p>To the maximum extent permitted by applicable law, the App and this site are provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, accuracy or non-infringement. We do not warrant that the App is error-free, operates uninterrupted or will always wake you at the scheduled time. Nothing in these Terms excludes warranties or rights that cannot be excluded by law, in particular consumer rights.</p>
           </section>
 
-          <section>
+          <section id="en-sec-10">
             <h2>10. Limitation of liability</h2>
             <p>To the maximum extent permitted by applicable law, the developer is not liable for indirect, incidental, special, consequential or punitive damages, or for loss of data, profits, opportunities or sleep, arising from the use of or inability to use the App, including any unheard alarm. Nothing in this section limits liability that cannot be limited under applicable law or affects your rights as a consumer against Apple or the developer.</p>
           </section>
 
-          <section>
+          <section id="en-sec-11">
             <h2>11. Termination</h2>
             <p>You may stop using the App at any time by uninstalling it. We may suspend or withdraw the App from the App Store for technical, legal or commercial reasons. The intellectual property, disclaimer of warranties, limitation of liability and governing law sections survive termination.</p>
           </section>
 
-          <section>
+          <section id="en-sec-12">
             <h2>12. Changes to these Terms</h2>
             <p>We may update these Terms by posting the new version on this page and changing the &ldquo;Last updated&rdquo; date. Material changes will be communicated on the App&rsquo;s App Store page or when opening the App. Continued use after an update means you accept the new Terms.</p>
           </section>
 
-          <section>
+          <section id="en-sec-13">
             <h2>13. Governing law and contact</h2>
             <p>These Terms are governed by the laws of the developer&rsquo;s country of residence, without prejudice to mandatory consumer protection rules of your country of residence. If you have any claim, we will first try to resolve it amicably. Email us at <a class="inline-email" href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a>.</p>
           </section>

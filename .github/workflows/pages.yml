@@ -34,6 +34,9 @@ jobs:
       - name: Build site with fingerprinted assets
         run: bash scripts/build-site.sh
 
+      - name: Verify site (static + headless Chrome)
+        run: node scripts/check-site.mjs
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v5
         with:

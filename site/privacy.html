@@ -30,6 +30,9 @@
     <meta name="twitter:image" content="https://eliasdelcastillo04.github.io/despertate/assets/og-image.png">
     <title>Política de Privacidad — Alarma Retos</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -50,8 +53,8 @@
           <a href="support.html" data-es="Soporte" data-en="Support">Soporte</a>
         </nav>
         <div class="lang-toggle" role="group" aria-label="Idioma / Language">
-          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">ES</button>
-          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" data-set-lang="es" aria-pressed="true" aria-label="Cambiar a español" lang="es">ES</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" aria-label="Switch to English" lang="en">EN</button>
         </div>
       </div>
     </header>
@@ -91,12 +94,30 @@
             </ul>
           </div>
 
-          <section>
+          <nav class="toc" aria-label="Contenido">
+            <h2>Contenido</h2>
+            <ol>
+              <li><a href="#es-sec-1">1. Responsable</a></li>
+              <li><a href="#es-sec-2">2. Qué guarda la app</a></li>
+              <li><a href="#es-sec-3">3. Permisos y sensores</a></li>
+              <li><a href="#es-sec-4">4. Diagnósticos opcionales</a></li>
+              <li><a href="#es-sec-5">5. Qué no hacemos</a></li>
+              <li><a href="#es-sec-6">6. Base legal y derechos</a></li>
+              <li><a href="#es-sec-7">7. Conservación y eliminación</a></li>
+              <li><a href="#es-sec-8">8. Menores de edad</a></li>
+              <li><a href="#es-sec-9">9. Seguridad</a></li>
+              <li><a href="#es-sec-10">10. Este sitio web</a></li>
+              <li><a href="#es-sec-11">11. Cambios a esta política</a></li>
+              <li><a href="#es-sec-12">12. Contacto</a></li>
+            </ol>
+          </nav>
+
+          <section id="es-sec-1">
             <h2>1. Responsable</h2>
             <p>La app Alarma Retos para iPhone y este sitio web son desarrollados y mantenidos por <strong>Elias Del Castillo</strong> (&ldquo;nosotros&rdquo;, &ldquo;el desarrollador&rdquo;). Para cualquier consulta sobre esta política puedes escribir a <a href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a>.</p>
           </section>
 
-          <section>
+          <section id="es-sec-2">
             <h2>2. Qué guarda la app en tu dispositivo</h2>
             <p>Alarma Retos funciona de forma local. La información que creas al usar la app se almacena en el contenedor de la app y en su App Group del dispositivo, accesible únicamente por la app y por su extensión de Live Activities en el mismo iPhone:</p>
             <ul>
@@ -107,7 +128,7 @@
             <p>Esta información <strong>no se transmite a nuestros servidores</strong> (de hecho, no operamos servidores para la app) ni a terceros. No la podemos ver, recuperar ni vender.</p>
           </section>
 
-          <section>
+          <section id="es-sec-3">
             <h2>3. Permisos y sensores</h2>
             <ul>
               <li><strong>AlarmKit (alarmas):</strong> necesario para programar y reproducir alarmas con el sistema iOS 26, incluso con la pantalla bloqueada o la app cerrada. iOS te pedirá autorización la primera vez; puedes revocarla en Ajustes.</li>
@@ -117,12 +138,12 @@
             </ul>
           </section>
 
-          <section>
+          <section id="es-sec-4">
             <h2>4. Diagnósticos opcionales</h2>
             <p>Desde Ajustes &gt; Diagnósticos puedes generar un texto local con los últimos registros de la app (subsistema <code>com.personal.alarma</code>, últimas 2 horas, hasta 200 líneas) usando OSLogStore, con correos, UUIDs y secuencias numéricas largas redactados. Ese texto se crea en tu dispositivo y <strong>solo se comparte si tú pulsas &ldquo;Exportar diagnósticos&rdquo; o lo copias manualmente</strong>; nunca se envía automáticamente.</p>
           </section>
 
-          <section>
+          <section id="es-sec-5">
             <h2>5. Qué no hacemos</h2>
             <ul>
               <li>No creamos perfiles de usuario ni cuentas.</li>
@@ -133,38 +154,38 @@
             </ul>
           </section>
 
-          <section>
+          <section id="es-sec-6">
             <h2>6. Base legal y derechos</h2>
             <p>Como no recibimos datos personales en nuestros sistemas, no realizamos tratamiento en servidores propios. Dentro de tu dispositivo, la app trata la información local estrictamente para prestar el servicio de alarma y registrar tus despertares a petición tuya. Los permisos opcionales (Movimiento, Live Activities) se basan en tu consentimiento y puedes revocarlos en cualquier momento desde Ajustes de iOS sin perder el resto de funciones.</p>
             <p>Según tu jurisdicción (por ejemplo, el RGPD en la Unión Europea o la Ley 19.628 en Chile), puedes tener derechos de acceso, rectificación, eliminación, oposición o portabilidad. Dado que no conservamos copias de tus datos, puedes ejercerlos directamente desde tu dispositivo: edita o borra tus alarmas en la app y elimina tus datos desinstalándola. Si tienes dudas, escríbenos y te responderemos lo antes posible.</p>
           </section>
 
-          <section>
+          <section id="es-sec-7">
             <h2>7. Conservación y eliminación</h2>
             <p>Los datos locales permanecen en tu iPhone mientras uses la app. Al desinstalar Alarma Retos, iOS elimina su contenedor local y su contenedor del App Group; los datos de las alarmas y la sesión activa también dejan de estar disponibles. Te recomendamos borrar la app si deseas eliminar toda la información local. No hay copias en la nube que tengamos que eliminar por separado.</p>
           </section>
 
-          <section>
+          <section id="es-sec-8">
             <h2>8. Menores de edad</h2>
             <p>Alarma Retos no está dirigida a niños menores de 13 años (ni de la edad mínima aplicable en tu país) y no recopilamos intencionalmente información de menores. La app no contiene anuncios, compras guiadas ni contenido generado por usuarios.</p>
           </section>
 
-          <section>
+          <section id="es-sec-9">
             <h2>9. Seguridad</h2>
             <p>La información almacenada por la app se protege con el sandbox de iOS y, en el App Group, con protección de archivos hasta el primer desbloqueo del dispositivo. No subimos datos a servidores ni los compartimos con terceros, por lo que no hay transmisión que interceptar. Ningún sistema es infalible; si pierdes o restableces tu iPhone, los datos locales pueden perderse, ya que no ofrecemos copia de seguridad en la nube.</p>
           </section>
 
-          <section>
+          <section id="es-sec-10">
             <h2>10. Este sitio web</h2>
             <p>Este sitio es estático y está alojado en GitHub Pages. No instalamos cookies, herramientas de analítica ni fuentes o scripts externos. Tu preferencia de idioma se guarda solo en el almacenamiento local de tu navegador y no se envía a nadie. El proveedor de alojamiento (GitHub) puede registrar datos técnicos como tu dirección IP conforme a su propia política de privacidad, igual que cualquier servidor web.</p>
           </section>
 
-          <section>
+          <section id="es-sec-11">
             <h2>11. Cambios a esta política</h2>
             <p>Si cambiamos esta política, actualizaremos la fecha de &ldquo;Última actualización&rdquo; en esta página y publicaremos la nueva versión aquí. Si la app alguna vez incorporara funciones que recopilen datos, lo informaríamos antes de activarlas y actualizaríamos el formulario de privacidad de la App Store.</p>
           </section>
 
-          <section>
+          <section id="es-sec-12">
             <h2>12. Contacto</h2>
             <p>¿Preguntas sobre privacidad o sobre tus datos? Escríbenos a <a class="inline-email" href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a>.</p>
           </section>
@@ -182,12 +203,30 @@
             </ul>
           </div>
 
-          <section>
+          <nav class="toc" aria-label="Contents">
+            <h2>Contents</h2>
+            <ol>
+              <li><a href="#en-sec-1">1. Data controller</a></li>
+              <li><a href="#en-sec-2">2. What the app stores</a></li>
+              <li><a href="#en-sec-3">3. Permissions and sensors</a></li>
+              <li><a href="#en-sec-4">4. Optional diagnostics</a></li>
+              <li><a href="#en-sec-5">5. What we do not do</a></li>
+              <li><a href="#en-sec-6">6. Legal basis and rights</a></li>
+              <li><a href="#en-sec-7">7. Retention and deletion</a></li>
+              <li><a href="#en-sec-8">8. Children’s privacy</a></li>
+              <li><a href="#en-sec-9">9. Security</a></li>
+              <li><a href="#en-sec-10">10. This website</a></li>
+              <li><a href="#en-sec-11">11. Changes to this policy</a></li>
+              <li><a href="#en-sec-12">12. Contact</a></li>
+            </ol>
+          </nav>
+
+          <section id="en-sec-1">
             <h2>1. Data controller</h2>
             <p>The Alarma Retos iPhone app and this website are developed and maintained by <strong>Elias Del Castillo</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;the developer&rdquo;). For any question about this policy, you can email <a href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a>.</p>
           </section>
 
-          <section>
+          <section id="en-sec-2">
             <h2>2. What the app stores on your device</h2>
             <p>Alarma Retos works locally. Information you create while using the app is stored in the app container and its App Group on the device, accessible only to the app and its Live Activity extension on the same iPhone:</p>
             <ul>
@@ -198,7 +237,7 @@
             <p>This information is <strong>not transmitted to our servers</strong> (in fact, we do not operate any servers for the app) or to third parties. We cannot see, recover or sell it.</p>
           </section>
 
-          <section>
+          <section id="en-sec-3">
             <h2>3. Permissions and sensors</h2>
             <ul>
               <li><strong>AlarmKit (alarms):</strong> required to schedule and ring alarms with the iOS 26 system, even when the screen is locked or the app is closed. iOS asks for your permission the first time; you can revoke it in Settings.</li>
@@ -208,12 +247,12 @@
             </ul>
           </section>
 
-          <section>
+          <section id="en-sec-4">
             <h2>4. Optional diagnostics</h2>
             <p>Under Settings &gt; Diagnostics you can generate a local text file with the app&rsquo;s recent logs (subsystem <code>com.personal.alarma</code>, last 2 hours, up to 200 lines) using OSLogStore, with emails, UUIDs and long numeric sequences redacted. That text is created on your device and <strong>is only shared if you tap &ldquo;Export diagnostics&rdquo; or copy it manually</strong>; it is never sent automatically.</p>
           </section>
 
-          <section>
+          <section id="en-sec-5">
             <h2>5. What we do not do</h2>
             <ul>
               <li>We do not create user accounts or profiles.</li>
@@ -224,38 +263,38 @@
             </ul>
           </section>
 
-          <section>
+          <section id="en-sec-6">
             <h2>6. Legal basis and your rights</h2>
             <p>Because we do not receive personal data in our systems, we do not process data on our own servers. On your device, the app processes local information strictly to provide the alarm service and record your wake-ups at your request. Optional permissions (Motion, Live Activities) rely on your consent and can be revoked at any time in iOS Settings without losing the rest of the features.</p>
             <p>Depending on your jurisdiction (for example, the GDPR in the European Union or Chile&rsquo;s Law 19,628), you may have rights of access, rectification, erasure, objection or portability. Since we hold no copies of your data, you can exercise them directly on your device: edit or delete your alarms in the app and remove your data by uninstalling it. If you have any questions, email us and we will reply as soon as possible.</p>
           </section>
 
-          <section>
+          <section id="en-sec-7">
             <h2>7. Retention and deletion</h2>
             <p>Local data remains on your iPhone while you use the app. When you uninstall Alarma Retos, iOS deletes its local container and its App Group container, so alarm and active-session data is no longer available. We recommend deleting the app if you want to erase all local information. There are no cloud copies for us to delete separately.</p>
           </section>
 
-          <section>
+          <section id="en-sec-8">
             <h2>8. Children&rsquo;s privacy</h2>
             <p>Alarma Retos is not directed to children under 13 (or the minimum age applicable in your country), and we do not knowingly collect information from children. The app contains no ads, no guided purchases and no user-generated content.</p>
           </section>
 
-          <section>
+          <section id="en-sec-9">
             <h2>9. Security</h2>
             <p>Information stored by the app is protected by the iOS sandbox and, in the App Group, by file protection until the device&rsquo;s first unlock. We do not upload data to servers or share it with third parties, so there is no transmission to intercept. No system is infallible: if you lose or reset your iPhone, local data may be lost, as we do not offer cloud backups.</p>
           </section>
 
-          <section>
+          <section id="en-sec-10">
             <h2>10. This website</h2>
             <p>This site is static and hosted on GitHub Pages. We do not set cookies, analytics tools or external fonts or scripts. Your language preference is stored only in your browser&rsquo;s local storage and is not sent to anyone. The hosting provider (GitHub) may log technical data such as your IP address under its own privacy policy, as any web server may.</p>
           </section>
 
-          <section>
+          <section id="en-sec-11">
             <h2>11. Changes to this policy</h2>
             <p>If we change this policy, we will update the &ldquo;Last updated&rdquo; date on this page and publish the new version here. If the app ever adds features that collect data, we will tell you before enabling them and update the App Store privacy form accordingly.</p>
           </section>
 
-          <section>
+          <section id="en-sec-12">
             <h2>12. Contact</h2>
             <p>Questions about privacy or your data? Email us at <a class="inline-email" href="mailto:eliasdc100@gmail.com">eliasdc100@gmail.com</a>.</p>
           </section>

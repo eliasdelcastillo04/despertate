@@ -2799,3 +2799,408 @@ body {
     transition: none;
   }
 }
+
+/* =====================================================================
+   INTERACTIVE DEMOS, PERSONAS, FAQ TOOLS, TOC, MOBILE CTA
+   ===================================================================== */
+
+/* Shared demo UI */
+.demo-status {
+  margin: 0;
+  min-height: 1.35em;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.demo-status.is-success { color: #7ee2b8; }
+.demo-status.is-error { color: #ff9b93; }
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.demo-action,
+.demo-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.demo-action:hover,
+.demo-reset:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 159, 10, 0.45);
+}
+
+.demo-action:active,
+.demo-reset:active { transform: scale(0.97); }
+
+.demo-action:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+
+.demo-counter {
+  color: var(--muted-2);
+  font-size: 0.76rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-progress span {
+  animation: none;
+  transform: scaleX(var(--progress, 0));
+  transition: transform 0.15s ease;
+}
+
+/* Math demo */
+.demo-math-card .demo-status { margin-top: 12px; }
+.demo-math-card .demo-actions { margin-top: 10px; }
+
+.demo-math-opt {
+  border: 1px solid transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.demo-math-opt:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+
+.demo-math-opt:disabled { cursor: default; }
+
+.demo-math-opt.correct {
+  animation: none;
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.22);
+  color: #b9f6d8;
+}
+
+.demo-math-opt.is-wrong {
+  border-color: rgba(255, 69, 58, 0.55);
+  background: rgba(255, 69, 58, 0.16);
+  color: #ffb4ae;
+}
+
+.demo-math-card.is-shaking { animation: cardShake 0.38s ease; }
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+/* Memory demo */
+.demo[data-demo="memory"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.mem-tile {
+  animation: none;
+  opacity: 0.34;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mem-tile:hover { opacity: 0.6; }
+.mem-tile:focus-visible { opacity: 0.75; }
+
+.mem-tile.is-lit {
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.32);
+}
+
+.mem-tile.is-wrong {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(255, 69, 58, 0.85);
+}
+
+/* Rapid taps demo */
+.tap-btn {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tap-btn:disabled {
+  animation: none;
+  cursor: default;
+  opacity: 0.9;
+}
+
+/* Hold demo */
+.demo-hold-wrap { gap: 12px; }
+
+.hold-press-btn {
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 159, 10, 0.22), rgba(255, 159, 10, 0.08));
+  border-color: rgba(255, 159, 10, 0.45);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hold-ring .ring-fg {
+  animation: none;
+  stroke-dashoffset: 409;
+  transition: stroke-dashoffset 0.08s linear;
+}
+
+.showcase-note {
+  margin-top: 16px;
+  color: var(--muted-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Personas section */
+.personas .card { height: 100%; }
+
+/* FAQ search + filters */
+.faq-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.faq-search {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.faq-search::placeholder { color: var(--muted-2); }
+.faq-search:focus {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+.faq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.faq-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.faq-chip:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.faq-chip[aria-pressed="true"] {
+  color: #ffd08a;
+  background: var(--orange-soft);
+  border-color: rgba(255, 159, 10, 0.4);
+}
+
+.faq-empty {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+/* Legal table of contents */
+.toc {
+  margin-bottom: 34px;
+}
+
+.toc ol {
+  column-gap: 30px;
+}
+
+.toc a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+@media (min-width: 700px) {
+  .toc ol { columns: 2; }
+}
+
+.legal-body .toc + section {
+  margin-top: 0;
+}
+
+/* Mobile sticky CTA */
+.mobile-cta { display: none; }
+
+@media (max-width: 760px) {
+  .mobile-cta {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 75;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px 10px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 159, 10, 0.35);
+    background: rgba(11, 16, 36, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translate3d(0, 120%, 0);
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+  }
+
+  .mobile-cta.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .mobile-cta-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 750;
+  }
+
+  .mobile-cta-text span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 550;
+  }
+
+  .mobile-cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-cta-link {
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-strong));
+    color: #17120a;
+    font-size: 0.78rem;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobile-cta-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    font: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+
+  .back-to-top {
+    bottom: 88px;
+    right: 14px;
+  }
+}
+
+/* Rendering hint for off-screen heavy blocks */
+.finale,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-math-card.is-shaking,
+  .demo-progress span,
+  .mem-tile,
+  .hold-ring .ring-fg,
+  .mobile-cta {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* TOC + support tools spacing fixes */
+.toc ol {
+  display: block;
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+  column-gap: 30px;
+}
+
+.toc li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+
+.faq-tools {
+  margin-top: 18px;
+}
